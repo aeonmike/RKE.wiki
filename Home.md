@@ -6,9 +6,9 @@ This documentation guides you in setting up a cluster with three nodes all of wh
 Vagrant Environment
 <pre>
 Role	FQDN	IP	OS	RAM	CPU
-Master, etcd, worker	node1.example.com	172.16.16.101	Ubuntu 20.04	2G	2
-Master, etcd, worker	node2.example.com	172.16.16.102	Ubuntu 20.04	2G	2
-Master, etcd, worker	node3.example.com	172.16.16.103	Ubuntu 20.04	2G	2
+Master, etcd, worker	node1.example.com	172.16.16.102	Ubuntu 20.04	2G	2
+Master, etcd, worker	node2.example.com	172.16.16.103	Ubuntu 20.04	2G	2
+Master, etcd, worker	node3.example.com	172.16.16.104	Ubuntu 20.04	2G	2
 </pre>
 
 Password for the root account on all these virtual machines is kubeadmin
@@ -35,17 +35,38 @@ Download the latest release from the Github releases page
 
 [Rancher RKE Releases - Github](https://github.com/rancher/rke/releases)
 
-Set up password less SSH Logins on all nodes
+```
+wget https://github.com/rancher/rke/releases/download/v1.4.4/rke_linux-amd64
+
+chmod +x rke_linux-amd64
+
+sudo mv rke_linux-amd64 /usr/local/bin/rke
+
+which rke
+
+rke --version
+```
+
+
+# Set up password less SSH Logins on all nodes
+
 We will be using SSH Keys to login to root account on all the kubernetes nodes. I am not going to set a passphrase for this ssh keypair.
 
-Create an ssh keypair on the host machine
-ssh-keygen -t rsa -b 2048
-Copy SSH Keys to all the kubernetes nodes
-The root password is kubeadmin
+**Create an ssh keypair on the host machine**
 
-ssh-copy-id root@172.16.16.101
+```
+ssh-keygen -t rsa -b 2048
+```
+
+**Copy SSH Keys to all the kubernetes nodes**
+
+The root password is VM pass you set
+
+```
 ssh-copy-id root@172.16.16.102
 ssh-copy-id root@172.16.16.103
+ssh-copy-id root@172.16.16.104
+```
 
 # Prepare the kubernetes nodes (node1, node2, node3)
 
@@ -81,17 +102,6 @@ sysctl --system
 
 # Download latest RKE
 
-```
-wget https://github.com/rancher/rke/releases/download/v1.4.4/rke_linux-amd64
-
-chmod +x rke_linux-amd64
-
-sudo mv rke_linux-amd64 /usr/local/bin/rke
-
-which rke
-
-rke --version
-```
 
 Bring up Kubernetes cluster
 

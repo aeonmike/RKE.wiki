@@ -47,24 +47,28 @@ ssh-copy-id root@172.16.16.101
 ssh-copy-id root@172.16.16.102
 ssh-copy-id root@172.16.16.103
 
-Prepare the kubernetes nodes (node1, node2, node3)
-Disable Firewall
-ufw disable
-Disable swap
+# Prepare the kubernetes nodes (node1, node2, node3)
+
+**Disable Firewall and Swap**
 
 ```
+ufw disable
 swapoff -a; sed -i '/swap/d' /etc/fstab
-Update sysctl settings for Kubernetes networking
+```
+
+**Update sysctl settings for Kubernetes networking**
+
+```
 cat >>/etc/sysctl.d/kubernetes.conf<<EOF
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 EOF
+```
 
-``
 sysctl --system
 
 
-Install docker engine
+**Install docker engine**
 
 ```
 {
@@ -74,6 +78,7 @@ Install docker engine
   apt update && apt install -y docker-ce=5:19.03.10~3-0~ubuntu-focal containerd.io
 }
 ```
+
 Bring up Kubernetes cluster
 
 Create cluster configuration

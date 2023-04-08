@@ -18,15 +18,16 @@ Pre-requisites
 
 If you want to try this in a virtualized environment on your workstation
 
-Virtualbox installed
+**Any Virtualized Environment**
 
+* Virtualbox installed
+* VMWARE Workstation installed
+* Vagrant installed
 
-Vagrant installed
+* Host machine has atleast 8 cores
+* Host machine has atleast 8G memory
+* Bring up all the virtual machines
 
-Host machine has atleast 8 cores
-Host machine has atleast 8G memory
-Bring up all the virtual machines
-vagrant up
 
 Download RKE Binary
 

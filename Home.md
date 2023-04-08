@@ -24,8 +24,8 @@ If you want to try this in a virtualized environment on your workstation
 
 * Virtualbox installed
 * VMWARE Workstation installed
-* Vagrant installed
 
+--
 * Host machine has atleast 8 cores
 * Host machine has atleast 8G memory
 * Bring up all the virtual machines
@@ -54,7 +54,7 @@ rke --version
 
 We will be using SSH Keys to login to root account on all the kubernetes nodes. I am not going to set a passphrase for this ssh keypair.
 
-**Create an ssh keypair on the host machine**
+**Create an ssh keypair on the RANCHER UI host machine**
 
 ```
 ssh-keygen -t rsa -b 2048

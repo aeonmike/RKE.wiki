@@ -79,6 +79,20 @@ sysctl --system
 }
 ```
 
+# Download latest RKE
+
+```
+wget https://github.com/rancher/rke/releases/download/v1.4.4/rke_linux-amd64
+
+chmod +x rke_linux-amd64
+
+sudo mv rke_linux-amd64 /usr/local/bin/rke
+
+which rke
+
+rke --version
+```
+
 Bring up Kubernetes cluster
 
 Create cluster configuration

@@ -6,7 +6,7 @@ This documentation guides you in setting up a cluster with three nodes all of wh
 Virtual Environment
 <pre>
 Role	                FQDN	                        IP	          OS	        RAM	CPU
-Racnher UI	        rancherui.devsecops.local	172.16.16.101	Ubuntu 20.04	2G	2
+Rancher UI	        rancherui.devsecops.local	172.16.16.101	Ubuntu 20.04	2G	2
 Master, etcd, worker	node1.devsecops.local 	        172.16.16.102	Ubuntu 20.04	2G	2
 Master, etcd, worker	node2.devsecops.local	        172.16.16.103	Ubuntu 20.04	2G	2
 Master, etcd, worker	node3.devsecops.local	        172.16.16.104	Ubuntu 20.04	2G	2
@@ -88,7 +88,7 @@ net.bridge.bridge-nf-call-iptables = 1
 EOF
 ```
 
-sysctl --system
+**sysctl --system**
 
 
 **Install docker engine**

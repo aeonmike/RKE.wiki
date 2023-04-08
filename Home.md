@@ -3,12 +3,14 @@ Follow this documentation to set up a highly available Kubernetes cluster on Ubu
 
 This documentation guides you in setting up a cluster with three nodes all of which play master, etcd and worker role.
 
-Vagrant Environment
+Virtual Environment
 <pre>
 Role	FQDN	IP	OS	RAM	CPU
-Master, etcd, worker	node1.example.com	172.16.16.102	Ubuntu 20.04	2G	2
-Master, etcd, worker	node2.example.com	172.16.16.103	Ubuntu 20.04	2G	2
-Master, etcd, worker	node3.example.com	172.16.16.104	Ubuntu 20.04	2G	2
+Racnher UI	        rancherui.devsecops.local	172.16.16.101	Ubuntu 20.04	2G	2
+Master, etcd, worker	node1.devsecops.local 	        172.16.16.102	Ubuntu 20.04	2G	2
+Master, etcd, worker	node2.devsecops.local	        172.16.16.103	Ubuntu 20.04	2G	2
+Master, etcd, worker	node3.devsecops.local	        172.16.16.104	Ubuntu 20.04	2G	2
+PFsenese FW	        pf.devsecops.local	        172.16.16.1	FreeBSD	        2G	2
 </pre>
 
 Password for the root account on all these virtual machines is kubeadmin
@@ -99,8 +101,6 @@ sysctl --system
   apt update && apt install -y docker-ce=5:19.03.10~3-0~ubuntu-focal containerd.io
 }
 ```
-
-# Download latest RKE
 
 
 Bring up Kubernetes cluster

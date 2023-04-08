@@ -13,4 +13,4 @@ sudo apt install docker-ce
 
 sudo usermod -aG docker ${USER}
 
-sudo docker run --privileged -d --restart=unless-stopped -p 80:80 -p 443:443 rancher/rancher
+docker run -d --name=rancher-server --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:v2.0.5

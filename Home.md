@@ -38,25 +38,25 @@ Download the latest release from the Github releases page
 [Rancher RKE Releases - Github](https://github.com/rancher/rke/releases)
 
 ```
+{
 wget https://github.com/rancher/rke/releases/download/v1.4.4/rke_linux-amd64
-
 chmod +x rke_linux-amd64
-
 sudo mv rke_linux-amd64 /usr/local/bin/rke
-
 which rke
-
 rke --version
+}
 ```
 
 # Install kubectl 
 
 ```
+{
 curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
 echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" >> ~/kubernetes.list	
 sudo mv ~/kubernetes.list /etc/apt/sources.list.d
 sudo apt update
 sudo apt install kubectl
+}
 ```
 
 

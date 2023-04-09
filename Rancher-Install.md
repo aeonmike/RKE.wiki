@@ -35,3 +35,11 @@ docker logs  c22694f57387  2>&1 | grep "Bootstrap Password:"
 ```
 
 2023/04/09 08:06:59 [INFO] Bootstrap Password: **mr5kc5vkn2pcrkt2n28ptplgqlbpgmmqn9d5mrx5ft8czdk6rq8jg5**
+
+
+# Delete cluster on nodes
+
+```
+docker rm -vf $(docker ps -aq)
+```
+

@@ -49,3 +49,6 @@ docker rm -vf $(docker ps -aq)
 kubectl get --raw='/readyz?verbose'
 ```
 
+```
+kubectl get cs -o wide
+```

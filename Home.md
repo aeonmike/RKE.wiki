@@ -123,13 +123,47 @@ rke --version
 
 Bring up Kubernetes cluster
 
-Create cluster configuration
+# Create cluster.yaml configuration below
 
-rke config
+copy and paste
 
-Once gone through this interactive cluster configuration, you will end up with cluster.yml file in the current directory.
+``nano cluster.yaml```
 
-Provision the cluster
+```
+nodes:
+  # Controlplane & Etcd nodes
+  - address: 172.16.16.102
+    user: root
+    role:
+      - controlplane
+      - etcd
+      - worker
+    hostname_override: node1
+  # Worker nodes
+  - address: 172.16.16.103
+    user: root
+    role:
+      - controlplane
+      - etcd
+      - worker
+    hostname_override: node2
+  - address: 172.16.16.104
+    user: root
+    role:
+      - controlplane
+      - etcd
+      - worker
+    hostname_override: node3
+
+```
+
+# Bring up the cluster configuration
+
+rke up --config ./cluster.yaml
+
+
+#Provision the cluster
+
 rke up
 
 

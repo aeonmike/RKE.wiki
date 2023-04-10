@@ -43,3 +43,9 @@ docker logs  c22694f57387  2>&1 | grep "Bootstrap Password:"
 docker rm -vf $(docker ps -aq)
 ```
 
+# Check cluster health
+
+```
+kubectl get --raw='/readyz?verbose'
+```
+

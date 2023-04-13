@@ -131,9 +131,11 @@ Bring up Kubernetes cluster
 
 # Create cluster.yaml configuration below
 
-copy and paste
 
-``nano cluster.yaml```
+
+```nano cluster.yaml```
+
+copy and paste
 
 ```
 nodes:

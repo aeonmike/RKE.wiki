@@ -190,3 +190,26 @@ kubectl get nodes
 kubectl get cs
 
 ```
+
+-----
+
+# Adding and Removing Nodes
+
+
+RKE supports adding/removing [nodes](https://rke.docs.rancher.com/config-options/nodes) for worker and controlplane hosts.
+
+In order to add additional nodes, you update the original cluster.yml file with any additional nodes and specify their role in the Kubernetes cluster.
+
+In order to remove nodes, remove the node information from the nodes list in the original cluster.yml.
+
+After you've made changes to add/remove nodes, run rke up with the updated cluster.yml.
+
+# Adding/Removing Worker Nodes
+
+You can add/remove only worker nodes, by 
+
+```
+running rke up --update-only
+```
+
+This will ignore everything else in the cluster.yml except for any worker nodes.

@@ -28,6 +28,7 @@ docker ps -a
 CONTAINER ID   IMAGE                    COMMAND           CREATED              STATUS              PORTS                                      NAMES
 c22694f57387   rancher/rancher:latest   "entrypoint.sh"   About a minute ago   Up About a minute   0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp   rancher-server
 ```
+
 on docker container-id "change"
 
 ```
@@ -36,6 +37,21 @@ docker logs  c22694f57387  2>&1 | grep "Bootstrap Password:"
 
 2023/04/09 08:06:59 [INFO] Bootstrap Password: **mr5kc5vkn2pcrkt2n28ptplgqlbpgmmqn9d5mrx5ft8czdk6rq8jg5**
 
+
+
+# Run Rancher with Letsencrypt
+
+* First create a port forwarding in your firewall to the rancher server : 80, 443
+
+* Purchase a valid domain 
+
+* On your Linux Server install docker and ensure it can access the WWW
+
+```
+docker run -d --name=rancher-server --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:latest --acme-domain rancher.devsecops-academe.com
+```
+
+-----------
 
 # Delete cluster on nodes
 

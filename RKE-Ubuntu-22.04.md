@@ -115,14 +115,18 @@ copy and paste
 following commands on all the nodes.
 
 ```
-$ sudo swapoff -a
-$ sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
+sudo swapoff -a
+sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
+ufw disable
+sudo systemctl disable ufw
+sudo systemctl disable apparmor
+
 ```
 
 Load the following kernel modules on all the nodes,
 
 ```
-$ sudo tee /etc/modules-load.d/containerd.conf <<EOF
+sudo tee /etc/modules-load.d/containerd.conf <<EOF
 overlay
 br_netfilter
 EOF
@@ -130,8 +134,8 @@ EOF
 ```
 
 ```
-$ sudo modprobe overlay
-$ sudo modprobe br_netfilter
+sudo modprobe overlay
+sudo modprobe br_netfilter
 
 ```
 
@@ -139,7 +143,7 @@ $ sudo modprobe br_netfilter
 Set the following Kernel parameters for Kubernetes, run beneath [tee command](https://www.linuxtechi.com/tee-command-examples-in-linux/)
 
 ```
-$ sudo tee /etc/sysctl.d/kubernetes.conf <<EOF
+sudo tee /etc/sysctl.d/kubernetes.conf <<EOF
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
@@ -150,10 +154,11 @@ Reload the above changes, run
 
 
 ```
-$ sudo sysctl --system
+sudo sysctl --system
 
 ```
 # Install containerd run time
+
 In this guide, we are using containerd run time for our Kubernetes cluster. So, to install containerd, first install its dependencies.
 
 ```
@@ -168,28 +173,29 @@ sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubun
 Now, run following apt command to install containerd
 
 ```
-$ sudo apt update
-$ sudo apt install -y containerd.io
+sudo apt update
+sudo apt install -y containerd.io
 ```
 
 
 Configure containerd so that it starts using systemd as cgroup.
 
 ```
-$ containerd config default | sudo tee /etc/containerd/config.toml >/dev/null 2>&1
-$ sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
+containerd config default | sudo tee /etc/containerd/config.toml >/dev/null 2>&1
+sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
 ```
 
 Restart and enable containerd service
 
 ```
-$ sudo systemctl restart containerd
-$ sudo systemctl enable containerd
+sudo systemctl restart containerd
+sudo systemctl enable containerd
 
 ```
 
 
 # Add apt repository for Kubernetes
+
 Execute following commands to add apt repository for Kubernetes
 
 ```
@@ -210,62 +216,104 @@ Install Kubernetes components like kubectl, kubelet and Kubeadm utility on all t
 
 {
 sudo apt update
-$ sudo apt install -y kubelet kubeadm kubectl
-$ sudo apt-mark hold kubelet kubeadm kubectl
-Step 6) Initialize Kubernetes cluster with Kubeadm command
+sudo apt install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+
+
+# Initialize Kubernetes cluster with Kubeadm command
+
 Now, we are all set to initialize Kubernetes cluster. Run the following Kubeadm command from the master node only.
-$ sudo kubeadm init --control-plane-endpoint=master.devsecops-academe.com
+
+```
+sudo kubeadm init --control-plane-endpoint=master.devsecops-academe.com
+```
+
 Output of above command,
  
 As the output above confirms that control-plane has been initialize successfully. In output also we are getting set of commands for interacting the cluster and also the command for worker node to join the cluster.
+
 So, to start interacting with cluster, run following commands from the master node,
-$ mkdir -p $HOME/.kube
-$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+```
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
 Now, try to run following kubectl commands to view cluster and node status
-$ kubectl cluster-info
-$ kubectl get nodes
-Output,
- 
+
+```
+kubectl cluster-info
+kubectl get nodes
+```
+
 Join both the worker nodes to the cluster, command is already there is output, just copy paste on the worker nodes,
-$ sudo kubeadm join master.devsecops-academe.com:6443 --token vt4ua6.wcma2y8pl4menxh2 \
+
+```
+sudo kubeadm join master.devsecops-academe.com:6443 --token vt4ua6.wcma2y8pl4menxh2 \
    --discovery-token-ca-cert-hash sha256:0494aa7fc6ced8f8e7b20137ec0c5d2699dc5f8e616656932ff9173c94962a36
-Output from both the worker nodes,
- 
- 
+```
+
 Check the nodes status from master node using kubectl command,
-$ kubectl get nodes
+
+```
+kubectl get nodes
+```
  
 As we can see nodes status is ‘NotReady’, so to make it active. We must install CNI (Container Network Interface) or network add-on plugins like Calico, Flannel and Weave-net.
-Step 6) Install Calico Pod Network Add-on
+
+# Install Calico Pod Network Add-on
+
 Run following kubectl command to install Calico network plugin from the master node,
-$ kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
-Output of above commands would look like below,
- 
+
+```
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
+```
+
 Verify the status of pods in kube-system namespace,
-$ kubectl get pods -n kube-system
-Output,
+
+```
+kubectl get pods -n kube-system
+```
+
+```
+kubectl get nodes
+```
  
-Perfect, check the nodes status as well.
-$ kubectl get nodes
- 
-Great, above confirms that nodes are active node. Now, we can say that our Kubernetes cluster is functional.
-Step 7) Test Kubernetes Installation
+
+# Test Kubernetes Installation
+
 To test Kubernetes installation, let’s try to deploy nginx based application and try to access it.
-$ kubectl create deployment nginx-app --image=nginx --replicas=2
+
+```
+kubectl create deployment nginx-app --image=nginx --replicas=2
+```
+
 Check the status of nginx-app deployment
-$ kubectl get deployment nginx-app
+
+```
+kubectl get deployment nginx-app
+```
+
+```
 NAME        READY   UP-TO-DATE   AVAILABLE   AGE
 nginx-app   2/2     2            2           68s
-$
+```
+
 Expose the deployment as NodePort,
-$ kubectl expose deployment nginx-app --type=NodePort --port=80
-service/nginx-app exposed
-$
+
+```
+kubectl expose deployment nginx-app --type=NodePort --port=80 service/nginx-app exposed
+```
+
 Run following commands to view service status
-$ kubectl get svc nginx-app
-$ kubectl describe svc nginx-app
-Output of above commands,
+
+```
+kubectl get svc nginx-app
+kubectl describe svc nginx-app
+```
  
 Use following command to access nginx based application,
-$ curl http://<woker-node-ip-addres>:31246
+
+```
+curl http://<woker-node-ip-addres>:31246
+```

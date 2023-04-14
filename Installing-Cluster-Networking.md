@@ -1,56 +1,117 @@
 #Deploy MetalLB
 
-On our cluster manager node
+On our cluster manager node. clone github repo: https://github.com/aeonmike/RKE/
 
 ```
+kubectl is connected to our cluster and git must be installed on our system
+```
+
+Run
+
+1. 
+```
+git clone git@github.com:aeonmike/RKE.git
+```
+
+2.
+```
+{
+cd RKE
 kubectl create namespace metallb-system
 kubectl config set-context --namespace  metallb-system --current
-kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.9.5/manifests/metallb.yaml
+kubectl apply -f Metal_LB.yaml
+}
 ```
-On first install only
+# On first install only
 
+```
 kubectl create secret generic -n metallb-system memberlist --from-literal=secretkey="$(openssl rand -base64 128)"
-On your baremetal servers, identify the IP network that MetalLB will be able to allocate addresses from
+```
 
-[root@ve1301 ~]# ip a | grep docker0
-15: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
-    inet 172.19.0.1/16 brd 172.19.255.255 scope global docker0
-My MetalLB pool configuration can be found at https://github.com/marcredhat/rke/blob/main/addresspoolcm.yaml
+On your baremetal servers, identify the IP network that MetalLB will be able to allocate addresses from, on my RKE LAB
+172.16.16.10-172.16.16.99
 
-The ConfigMap above tells MetalLB to allocate IP address from 172.19.27.230-172.19.27.250
+on the github REPO we have: ip_address_pool.yaml
 
-kubectl apply -f https://raw.githubusercontent.com/marcredhat/rke/main/addresspoolcm.yaml
-Create a Deployment
+```
+The ConfigMap above tells MetalLB to allocate IP address from 172.16.16.10-172.16.16.99
+```
 
-oc apply -f https://raw.githubusercontent.com/marcredhat/kind/main/deploy.yaml
-Expose the Deployment as type LoadBalancer
+RUN
 
-oc expose deploy nginx-web  --type=LoadBalancer
+```
+kubectl apply -f ip_address_pool.yaml
+```
+
+**Edit ip_address_pool.yaml depending on your network layout**
+
+# Create a Deployment
+
+```
+kubctl apply -f nginx_deploy.yaml
+```
+
+# Expose the Deployment as type LoadBalancer
+
+**type=Loadbalancer states we use our "Metal LB IP Address pool"**
+
+```
+kubctl expose deploy nginx-web  --type=LoadBalancer
+```
+
 Check that MetalLB allocated an external IP from the range we specified in the ConfigMap
 
-[marc@marcrhel82 ~]$ oc get svc -o wide
+
+RUN
+
+```
+kubectl get svc -o wide
+```
+
+`
 NAME        TYPE           CLUSTER-IP     EXTERNAL-IP     PORT(S)          AGE   SELECTOR
-nginx-web   LoadBalancer   10.xx.xx.xx   172.19.27.230   8080:30486/TCP   12h   app=nginx-web
+nginx-web   LoadBalancer   10.xx.xx.xx   172.16.16.10   8080:30486/TCP   12h   app=nginx-web
+`
+
 From any of your baremetal servers, access the service via the external IP
 
-[root@ve1302 ~]# curl  172.19.27.230:8080
+```
+curl  172.16.16.10:8080
+```
+
 Hello, world!
 Version: 1.0.0
 Hostname: nginx-web-7675865c58-b5lfw
-Storage
-kubectl apply -f https://raw.githubusercontent.com/longhorn/longhorn/master/deploy/longhorn.yaml
-kubectl apply -f  https://raw.githubusercontent.com/longhorn/longhorn/master/examples/storageclass.yaml
+
+# Installing our Persistent Storage
+
+# Overview of Longhorn
+
+**LONGHORN - Longhorn is a lightweight, reliable and easy-to-use distributed block storage system for Kubernetes. Longhorn is free, open source software. Originally developed by Rancher Labs, it is now being developed as a sandbox project of the Cloud Native Computing Foundation.**
+
+RUN to install Longhorn
+```
+kubectl apply -f longhorn_storage.yaml
+kubectl apply -f storage_class.yaml
 kubectl patch storageclass longhorn  -p '{"metadata": {"annotations": {"storageclass.kubernetes.io/is-default-class": "true"}}}'
+```
+
+# Check Status
+
 Calico NetworkPolicies and IPAM
-[marc@marcrhel82 ~]$ calicoctl ipam show
+
+```
+calicoctl ipam show
+```
+
 +----------+----------------+-----------+------------+--------------+
 | GROUPING |      CIDR      | IPS TOTAL | IPS IN USE |   IPS FREE   |
 +----------+----------------+-----------+------------+--------------+
-| IP Pool  | 192.168.0.0/16 |     65536 | 0 (0%)     | 65536 (100%) |
+| IP Pool  | 172.16.16.0/24 |     65536 | 0 (0%)     | 65536 (100%) |
 +----------+----------------+-----------+------------+--------------+
-[marc@marcrhel82 ~]$ calicoctl get nodes
-NAME
-ve1301
-ve1302
-ve1303
-ve1304
+
+# Get Nodes
+
+```
+calicoctl get nodes
+```

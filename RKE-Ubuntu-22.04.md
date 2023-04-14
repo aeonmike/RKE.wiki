@@ -238,6 +238,7 @@ So, to start interacting with cluster, run following commands from the master no
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
 
 Now, try to run following kubectl commands to view cluster and node status
 

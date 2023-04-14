@@ -80,18 +80,17 @@ Lab Setup
 Login to to master node and set hostname using hostnamectl command,
 
 ```
-$ sudo hostnamectl set-hostname "master.devsecops-academe.com"
-$ exec bash
+hostnamectl set-hostname "master.devsecops-academe.com"
+exec bash
 ```
 
 On the worker nodes, run
 
 
 ```
-$ sudo hostnamectl set-hostname "worker1.devsecops-academe.com"   // 1st worker node
-$ sudo hostnamectl set-hostname "worker2.devsecops-academe.com"   // 2nd worker node
-$ exec bash
-
+sudo hostnamectl set-hostname "worker1.devsecops-academe.com"   // 1st worker node
+sudo hostnamectl set-hostname "worker2.devsecops-academe.com"   // 2nd worker node
+exec bash
 ```
 
 Add the following entries in /etc/hosts file on each node

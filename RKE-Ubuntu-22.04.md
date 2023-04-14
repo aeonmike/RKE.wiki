@@ -7,12 +7,12 @@ Virtual Environment
 <pre>
 Role	                FQDN	                        IP	          OS	        RAM	CPU
 PFsenese FW	        pf.devsecops-academe.com        172.16.16.1	FreeBSD	        2G	2
-Jenkins	                jenkins.devsecops-academe.com	172.16.16.110	Ubuntu 20.04	2G	2
-docker	                docker.devsecops-academe.com	172.16.16.109	Ubuntu 20.04	2G	2
-Rancher UI	        rancherui.devsecops-academe.com	172.16.16.108	Ubuntu 20.04	2G	2
-Master, etcd, worker	node1.devsecops-academe.com     172.16.16.102	Ubuntu 20.04	2G	2
-Master, etcd, worker	node2.devsecops-academe.com     172.16.16.103	Ubuntu 20.04	2G	2
-Master, etcd, worker	node3.devsecops-academe.com     172.16.16.104	Ubuntu 20.04	2G	2
+Jenkins	                jenkins.devsecops-academe.com	172.16.16.110	Ubuntu 22.04	2G	2
+docker	                docker.devsecops-academe.com	172.16.16.109	Ubuntu 22.04	2G	2
+Rancher UI	        rancherui.devsecops-academe.com	172.16.16.108	Ubuntu 22.04	2G	2
+Master, etcd, worker	master.devsecops-academe.com    172.16.16.173	Ubuntu 22.04	2G	2
+worker	                worker1.devsecops-academe.com   172.16.16.174	Ubuntu 22.04	2G	2
+worker	                worker2.devsecops-academe.com   172.16.16.175	Ubuntu 22.04	2G	2
 
 </pre>
 
@@ -33,36 +33,6 @@ If you want to try this in a virtualized environment on your workstation
 * Host machine has atleast 8G memory
 * Bring up all the virtual machines
 
-
-Download RKE Binary
-
-Download the latest release from the Github releases page
-
-[Rancher RKE Releases - Github](https://github.com/rancher/rke/releases)
-
-```
-{
-wget https://github.com/rancher/rke/releases/download/v1.4.4/rke_linux-amd64
-chmod +x rke_linux-amd64
-sudo mv rke_linux-amd64 /usr/local/bin/rke
-which rke
-rke --version
-}
-```
-
-# Install kubectl 
-
-```
-{
-curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
-echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" >> ~/kubernetes.list	
-sudo mv ~/kubernetes.list /etc/apt/sources.list.d
-sudo apt update
-sudo apt install kubectl
-}
-```
-
-
 # Set up password less SSH Logins on all nodes
 
 We will be using SSH Keys to login to root account on all the kubernetes nodes. I am not going to set a passphrase for this ssh keypair.
@@ -78,9 +48,9 @@ ssh-keygen -t rsa -b 2048
 The root password is VM pass you set
 
 ```
-ssh-copy-id root@172.16.16.102
-ssh-copy-id root@172.16.16.103
-ssh-copy-id root@172.16.16.104
+ssh-copy-id root@172.16.16.173
+ssh-copy-id root@172.16.16.174
+ssh-copy-id root@172.16.16.175
 ```
 
 # Prepare the kubernetes nodes (node1, node2, node3)
@@ -96,276 +66,206 @@ sudo apt -y full-upgrade
 ```
 The System will reboot, upon reboot continue to step
 
-```
-{
-sudo apt install curl apt-transport-https -y
-curl -fsSL  https://packages.cloud.google.com/apt/doc/apt-key.gpg|sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/k8s.gpg
-curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
-echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
-sudo apt update
-sudo apt install wget curl vim git kubelet kubeadm kubectl -y
-sudo apt-mark hold kubelet kubeadm kubectl
-}
-```
 
-Confirm installation by checking the version of kubectl.
-
-```
-$ kubectl version --client && kubeadm version
-```
+Lab Setup
+•	Master Node:        172.16.16.173 – master.devsecops-academe.com
+•	First Worker Node:  172.16.16.174 – worker1.devsecops-academe.com
+•	Second Worker Node: 172.16.16.175 – worker2.devsecops-academe.com
 
 
 
-**Disable Firewall and Swap**
+
+# Set hostname and add entries in the hosts file
+
+Login to to master node and set hostname using hostnamectl command,
 
 ```
-{
-ufw disable
-swapoff -a; sed -i '/swap/d' /etc/fstab
-sudo modprobe overlay
-sudo modprobe br_netfilter
-}
+$ sudo hostnamectl set-hostname "master.devsecops-academe.com"
+$ exec bash
 ```
 
-**Update sysctl settings for Kubernetes networking**
+On the worker nodes, run
+
 
 ```
-{
-cat >>/etc/sysctl.d/kubernetes.conf<<EOF
-net.bridge.bridge-nf-call-ip6tables = 1
-net.bridge.bridge-nf-call-iptables = 1
-EOF
-sysctl --system
-}
-```
-
-
-
-
-**Install docker engine**
-
-```
-{
-sudo apt update
-sudo apt install -y curl gnupg2 software-properties-common apt-transport-https ca-certificates
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-sudo apt update
-sudo apt install -y containerd.io docker-ce docker-ce-cli
-sudo mkdir -p /etc/systemd/system/docker.service.d
-}
-```
-
-```
-{
-sudo tee /etc/docker/daemon.json <<EOF
-{
-  "exec-opts": ["native.cgroupdriver=systemd"],
-  "log-driver": "json-file",
-  "log-opts": {
-    "max-size": "100m"
-  },
-  "storage-driver": "overlay2"
-}
-EOF
-}
-```
-
-# Start and enable Services
-
-```
-sudo systemctl daemon-reload 
-sudo systemctl restart docker
-sudo systemctl enable docker
-```
-
-# Configure persistent loading of modules
-
-```
-{
-sudo tee /etc/modules-load.d/k8s.conf <<EOF
-overlay
-br_netfilter
-EOF
-}
-```
-
-# Ensure you load modules
-
-```
-sudo modprobe overlay
-sudo modprobe br_netfilter
-```
-
-# Set up required sysctl params
-
-```
-{
-sudo tee /etc/sysctl.d/kubernetes.conf<<EOF
-net.bridge.bridge-nf-call-ip6tables = 1
-net.bridge.bridge-nf-call-iptables = 1
-net.ipv4.ip_forward = 1
-EOF
-}
+$ sudo hostnamectl set-hostname "worker1.devsecops-academe.com"   // 1st worker node
+$ sudo hostnamectl set-hostname "worker2.devsecops-academe.com"   // 2nd worker node
+$ exec bash
 
 ```
 
-
-# Install RKE on the cluster manager host
+Add the following entries in /etc/hosts file on each node
 
 ```
-{
-curl -s https://api.github.com/repos/rancher/rke/releases/latest | grep download_url | grep amd64 | cut -d '"' -f 4 | wget -qi -
-chmod +x rke_linux-amd64
-sudo mv rke_linux-amd64 /usr/local/bin/rke
-rke --version
-}
+
+nano /etc/hosts
 ```
-
-Bring up Kubernetes cluster
-
-# Create cluster.yaml configuration below
-
-
-
-```nano cluster.yaml```
 
 copy and paste
 
 ```
-nodes:
-  # Controlplane & Etcd nodes
-  - address: 172.16.16.102
-    user: root
-    role:
-      - controlplane
-      - etcd
-      - worker
-    hostname_override: node1
-  # Worker nodes
-  - address: 172.16.16.103
-    user: root
-    role:
-      - controlplane
-      - etcd
-      - worker
-    hostname_override: node2
-  - address: 172.16.16.104
-    user: root
-    role:
-      - controlplane
-      - etcd
-      - worker
-    hostname_override: node3
+172.16.16.173   master.devsecops-academe.com  master
+172.16.16.174   worker1.devsecops-academe.com worker1
+172.16.16.175   worker2.devsecops-academe.com worker2
+```
+
+
+# Disable swap & add kernel settings
+
+following commands on all the nodes.
+
+```
+$ sudo swapoff -a
+$ sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
+```
+
+Load the following kernel modules on all the nodes,
+
+```
+$ sudo tee /etc/modules-load.d/containerd.conf <<EOF
+overlay
+br_netfilter
+EOF
 
 ```
 
-# Bring up the cluster configuration
-
-rke up --config ./cluster.yaml
-
-
-#Provision the cluster
-
-rke up
-
-
-Once this command completed provisioning the cluster, you will have cluster state file (cluster.rkestate) and kube config file (kube_config_cluster.yml) in the current directory.
-
-Downloading kube config to your local machine On your host machine
-
 ```
-mkdir ~/.kube
-cp kube_config_cluster.yaml ~/.kube/config
-```
-
-Verifying the cluster
-
-```
-kubectl cluster-info
-kubectl get nodes
-kubectl get cs
+$ sudo modprobe overlay
+$ sudo modprobe br_netfilter
 
 ```
 
------
 
-# Adding and Removing Nodes
-
-
-RKE supports adding/removing [nodes](https://rke.docs.rancher.com/config-options/nodes) for worker and controlplane hosts.
-
-In order to add additional nodes, you update the original cluster.yml file with any additional nodes and specify their role in the Kubernetes cluster.
-
-In order to remove nodes, remove the node information from the nodes list in the original cluster.yml.
-
-After you've made changes to add/remove nodes, run rke up with the updated cluster.yml.
-
-# Adding/Removing Worker Nodes
-
-You can add/remove only worker nodes, by 
+Set the following Kernel parameters for Kubernetes, run beneath [tee command](https://www.linuxtechi.com/tee-command-examples-in-linux/)
 
 ```
-running rke up --update-only
+$ sudo tee /etc/sysctl.d/kubernetes.conf <<EOF
+net.bridge.bridge-nf-call-ip6tables = 1
+net.bridge.bridge-nf-call-iptables = 1
+net.ipv4.ip_forward = 1
+EOF
 ```
+ 
+Reload the above changes, run
 
-This will ignore everything else in the cluster.yml except for any worker nodes.
-
-----
-
-# Adding Worker Nodes
-
-To add worker nodes to an RKE cluster, you can follow these general steps:
-
-Ensure that your RKE cluster is up and running.
-
-Obtain the RKE configuration file that was used to create the cluster. This file contains the necessary information for RKE to manage the cluster.
-
-Edit the RKE configuration file to add the new worker node information. Specifically, you will need to add a new "node" section with the appropriate IP address and SSH key information for the new worker node.
-
-Copy the updated configuration file to the machine that you will use to add the new worker node.
 
 ```
-Install Docker on the new worker node, if it is not already installed.
-```
-
-Run the RKE command on the machine you copied the updated configuration file to. The command should be in the following format:
+$ sudo sysctl --system
 
 ```
-rke up --config <path-to-config-file>
-```
-
-This will read the updated configuration file and add the new worker node to the cluster.
-
-Wait for the new worker node to be added and for the cluster to finish updating.
-
------
-
-# Removing a Worker node
-
-To remove a worker node from an RKE cluster, you can follow these general steps:
-
-Ensure that your RKE cluster is up and running.
-
-Identify the name or IP address of the worker node that you want to remove from the cluster.
-
-SSH into any of the control plane nodes in the cluster.
-
-Run the following command to remove the worker node from the cluster:
+# Install containerd run time
+In this guide, we are using containerd run time for our Kubernetes cluster. So, to install containerd, first install its dependencies.
 
 ```
-rke remove --config <path-to-config-file> <node-name>
-```
+{
+sudo apt install -y curl gnupg2 software-properties-common apt-transport-https ca-certificates
 
-Replace <path-to-config-file> with the path to your RKE configuration file, and <node-name> with the name or IP address of the worker node that you want to remove.
-
-Wait for RKE to remove the worker node from the cluster. This may take some time depending on the size of your cluster and the amount of data stored on the node.
-
-Verify that the node has been successfully removed from the cluster by running the following command on any of the remaining control plane nodes:
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/docker.gpg
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+}
 
 ```
-kubectl get nodes
+Now, run following apt command to install containerd
+
+```
+$ sudo apt update
+$ sudo apt install -y containerd.io
 ```
 
-The removed node should no longer be listed.
 
+Configure containerd so that it starts using systemd as cgroup.
+
+```
+$ containerd config default | sudo tee /etc/containerd/config.toml >/dev/null 2>&1
+$ sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
+```
+
+Restart and enable containerd service
+
+```
+$ sudo systemctl restart containerd
+$ sudo systemctl enable containerd
+
+```
+
+
+# Add apt repository for Kubernetes
+Execute following commands to add apt repository for Kubernetes
+
+```
+{
+sudo curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/kubernetes-xenial.gpg
+sudo apt-add-repository "deb http://apt.kubernetes.io/ kubernetes-xenial main"
+}
+
+```
+Note: At time of writing this guide, Xenial is the latest Kubernetes repository but when repository is available for Ubuntu 22.04 (Jammy Jellyfish) then you need replace xenial word with ‘jammy’ in ‘apt-add-repository’ command.
+
+# Install Kubernetes components Kubectl, kubeadm & kubelet
+
+Install Kubernetes components like kubectl, kubelet and Kubeadm utility on all the nodes. Run following set of commands,
+
+
+```
+
+{
+sudo apt update
+$ sudo apt install -y kubelet kubeadm kubectl
+$ sudo apt-mark hold kubelet kubeadm kubectl
+Step 6) Initialize Kubernetes cluster with Kubeadm command
+Now, we are all set to initialize Kubernetes cluster. Run the following Kubeadm command from the master node only.
+$ sudo kubeadm init --control-plane-endpoint=master.devsecops-academe.com
+Output of above command,
+ 
+As the output above confirms that control-plane has been initialize successfully. In output also we are getting set of commands for interacting the cluster and also the command for worker node to join the cluster.
+So, to start interacting with cluster, run following commands from the master node,
+$ mkdir -p $HOME/.kube
+$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+Now, try to run following kubectl commands to view cluster and node status
+$ kubectl cluster-info
+$ kubectl get nodes
+Output,
+ 
+Join both the worker nodes to the cluster, command is already there is output, just copy paste on the worker nodes,
+$ sudo kubeadm join master.devsecops-academe.com:6443 --token vt4ua6.wcma2y8pl4menxh2 \
+   --discovery-token-ca-cert-hash sha256:0494aa7fc6ced8f8e7b20137ec0c5d2699dc5f8e616656932ff9173c94962a36
+Output from both the worker nodes,
+ 
+ 
+Check the nodes status from master node using kubectl command,
+$ kubectl get nodes
+ 
+As we can see nodes status is ‘NotReady’, so to make it active. We must install CNI (Container Network Interface) or network add-on plugins like Calico, Flannel and Weave-net.
+Step 6) Install Calico Pod Network Add-on
+Run following kubectl command to install Calico network plugin from the master node,
+$ kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
+Output of above commands would look like below,
+ 
+Verify the status of pods in kube-system namespace,
+$ kubectl get pods -n kube-system
+Output,
+ 
+Perfect, check the nodes status as well.
+$ kubectl get nodes
+ 
+Great, above confirms that nodes are active node. Now, we can say that our Kubernetes cluster is functional.
+Step 7) Test Kubernetes Installation
+To test Kubernetes installation, let’s try to deploy nginx based application and try to access it.
+$ kubectl create deployment nginx-app --image=nginx --replicas=2
+Check the status of nginx-app deployment
+$ kubectl get deployment nginx-app
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-app   2/2     2            2           68s
+$
+Expose the deployment as NodePort,
+$ kubectl expose deployment nginx-app --type=NodePort --port=80
+service/nginx-app exposed
+$
+Run following commands to view service status
+$ kubectl get svc nginx-app
+$ kubectl describe svc nginx-app
+Output of above commands,
+ 
+Use following command to access nginx based application,
+$ curl http://<woker-node-ip-addres>:31246

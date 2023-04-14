@@ -1,12 +1,14 @@
-#Deploy MetalLB
+# Deploy MetalLB
 
 On our cluster manager node. clone github repo: https://github.com/aeonmike/RKE/
+
+**ENSURE**
 
 ```
 kubectl is connected to our cluster and git must be installed on our system
 ```
 
-Run
+**Run**
 
 1. 
 ```
@@ -22,7 +24,7 @@ kubectl config set-context --namespace  metallb-system --current
 kubectl apply -f Metal_LB.yaml
 }
 ```
-# On first install only
+# First install only
 
 ```
 kubectl create secret generic -n metallb-system memberlist --from-literal=secretkey="$(openssl rand -base64 128)"

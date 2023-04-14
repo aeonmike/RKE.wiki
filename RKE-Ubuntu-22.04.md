@@ -202,8 +202,8 @@ Execute following commands to add apt repository for Kubernetes
 sudo curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/kubernetes-xenial.gpg
 sudo apt-add-repository "deb http://apt.kubernetes.io/ kubernetes-xenial main"
 }
-
 ```
+
 Note: At time of writing this guide, Xenial is the latest Kubernetes repository but when repository is available for Ubuntu 22.04 (Jammy Jellyfish) then you need replace xenial word with ‘jammy’ in ‘apt-add-repository’ command.
 
 # Install Kubernetes components Kubectl, kubeadm & kubelet
@@ -217,7 +217,8 @@ Install Kubernetes components like kubectl, kubelet and Kubeadm utility on all t
 sudo apt update
 sudo apt install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
-
+}
+```
 
 # Initialize Kubernetes cluster with Kubeadm command
 

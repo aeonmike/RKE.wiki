@@ -297,6 +297,8 @@ Install Kubernetes components like kubectl, kubelet and Kubeadm utility on all t
 sudo apt update
 sudo apt install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
+systemctl enable kubelet
+systemctl restart kubelet
 }
 ```
 

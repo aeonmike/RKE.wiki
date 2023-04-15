@@ -337,20 +337,29 @@ Your Kubernetes control-plane has initialized successfully!
 
 To start using your cluster, you need to run the following as a regular user:
 
+```
   mkdir -p $HOME/.kube
   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
   sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
+```
+
 Alternatively, if you are the root user, you can run:
 
+```
   export KUBECONFIG=/etc/kubernetes/admin.conf
+```
 
 You should now deploy a pod network to the cluster.
-Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
-  https://kubernetes.io/docs/concepts/cluster-administration/addons/
 
-**You can now join any number of control-plane nodes by copying certificate authorities**
-**and service account keys on each node and then running the following as root:**
+``
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+```
+  
+https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+You can now join any number of control-plane nodes by copying certificate authorities
+and service account keys on each node and then running the following as root:
 
 ```
   kubeadm join master.devsecops-academe.com:6443 --token 4xpzfa.nh0yf9hy0nmmyatl \
@@ -361,22 +370,11 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 **Then you can join any number of worker nodes by running the following on each as root:**
 
 ```
-**kubeadm join master.devsecops-academe.com:6443 --token 4xpzfa.nh0yf9hy0nmmyatl \**
-        **--discovery-token-ca-cert-hash sha256:044ba61f2048d6500768de8980cd85e285dc9ee8e4efe195bbb4555b6ac94f8c**
+kubeadm join master.devsecops-academe.com:6443 --token 4xpzfa.nh0yf9hy0nmmyatl \
+        --discovery-token-ca-cert-hash sha256:044ba61f2048d6500768de8980cd85e285dc9ee8e4efe195bbb4555b6ac94f8c
 ```
 
 
-Output of above command,
- 
-As the output above confirms that control-plane has been initialize successfully. In output also we are getting set of commands for interacting the cluster and also the command for worker node to join the cluster.
-
-So, to start interacting with cluster, run following commands from the master node,
-
-```
-mkdir -p $HOME/.kube
-sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-sudo chown $(id -u):$(id -g) $HOME/.kube/config
-```
 
 Now, try to run following kubectl commands to view cluster and node status
 
@@ -384,95 +382,4 @@ Now, try to run following kubectl commands to view cluster and node status
 kubectl cluster-info
 kubectl get nodes
 ```
-
-Join both the worker nodes to the cluster, command is already there is output, just copy paste on the worker nodes,
-
-```
-sudo kubeadm join master.devsecops-academe.com:6443 --token vt4ua6.wcma2y8pl4menxh2 \
-   --discovery-token-ca-cert-hash sha256:0494aa7fc6ced8f8e7b20137ec0c5d2699dc5f8e616656932ff9173c94962a36
-```
-
-Check the nodes status from master node using kubectl command,
-
-```
-kubectl get nodes
-```
- 
-As we can see nodes status is ‘NotReady’, so to make it active. We must install CNI (Container Network Interface) or network add-on plugins like Calico, Flannel and Weave-net.
-
-# Install Calico Pod Network Add-on
-
-Run following kubectl command to install Calico network plugin from the master node,
-
-```
-kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
-```
-
-Verify the status of pods in kube-system namespace,
-
-```
-kubectl get pods -n kube-system
-```
-
-```
-kubectl get nodes
-```
- 
-
-# Test Kubernetes Installation
-
-To test Kubernetes installation, let’s try to deploy nginx based application and try to access it.
-
-```
-kubectl create deployment nginx-app --image=nginx --replicas=2
-```
-
-Check the status of nginx-app deployment
-
-```
-kubectl get deployment nginx-app
-```
-
-```
-NAME        READY   UP-TO-DATE   AVAILABLE   AGE
-nginx-app   2/2     2            2           68s
-```
-
-Expose the deployment as NodePort,
-
-```
-kubectl expose deployment nginx-app --type=NodePort --port=80 service/nginx-app exposed
-```
-
-Run following commands to view service status
-
-```
-kubectl get svc nginx-app
-kubectl describe svc nginx-app
-```
- 
-Use following command to access nginx based application,
-
-```
-curl http://<woker-node-ip-addres>:31246
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

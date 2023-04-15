@@ -409,3 +409,67 @@ Use following command to access nginx based application,
 ```
 curl http://<woker-node-ip-addres>:31246
 ```
+
+----
+
+# Troubleshooting
+
+1
+vi /etc/default/kubelet
+KUBELET_EXTRA_ARGS="--cgroup-driver=cgroupfs"
+
+
+systemctl daemon-reload
+systemctl restart kubelet
+systemctl status  kubelet
+
+
+systemctl staus docker -->check the status 
+
+
+
+2.
+cat <<EOF | sudo tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+      "max-size": "100m"
+   },
+       "storage-driver": "overlay2"
+       }
+EOF
+
+
+cat <<EOF | sudo tee /etc/docker/daemon.json
+{
+      "exec-opts": ["native.cgroupdriver=cgroupfs"],
+      "log-driver": "json-file",
+      "log-opts": {
+      "max-size": "100m"
+   },
+       "storage-driver": "overlay2"
+       }
+
+
+EOF
+
+
+
+
+
+
+systemctl daemon-reload
+systemctl restart docker 
+
+
+
+
+nano /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+
+Environment="KUBELET_EXTRA_ARGS=--fail-swap-on=false"
+
+
+systemctl daemon-reload
+systemctl restart kubelet
+systemctl status  kubelet

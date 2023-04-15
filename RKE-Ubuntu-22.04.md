@@ -156,40 +156,6 @@ Reload the above changes, run
 sudo sysctl --system
 
 ```
-# Install containerd run time
-
-In this guide, we are using containerd run time for our Kubernetes cluster. So, to install containerd, first install its dependencies.
-
-```
-{
-sudo apt install -y curl gnupg2 software-properties-common apt-transport-https ca-certificates
-
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/docker.gpg
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-}
-
-```
-Now, run following apt command to install containerd
-
-```
-sudo apt update
-sudo apt install -y containerd.io
-```
-
-
-Configure containerd so that it starts using systemd as cgroup.
-
-```
-rm /etc/containerd/config.toml
-```
-
-Restart and enable containerd service
-
-```
-sudo systemctl restart containerd
-sudo systemctl enable containerd
-
-```
 
 # Install docker-ce runtime
 

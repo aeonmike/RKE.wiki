@@ -1,57 +1,4 @@
-# Deploy MetalLB
-
-On our cluster manager node. clone github repo: https://github.com/aeonmike/RKE/
-
-**ENSURE**
-
-```
-kubectl is connected to our cluster and git must be installed on our system
-```
-
-**Run**
-
-1. 
-```
-git clone git@github.com:aeonmike/RKE.git
-```
-
-2.
-```
-{
-cd RKE
-kubectl create namespace metallb-system
-kubectl config set-context --namespace  metallb-system --current
-kubectl apply -f Metal_LB.yaml
-}
-```
-# First install only
-
-```
-kubectl create secret generic -n metallb-system memberlist --from-literal=secretkey="$(openssl rand -base64 128)"
-```
-
-On your baremetal servers, identify the IP network that MetalLB will be able to allocate addresses from, on my RKE LAB
-172.16.16.10-172.16.16.99
-
-on the github REPO we have: ip_address_pool.yaml
-
-```
-The ConfigMap above tells MetalLB to allocate IP address from 172.16.16.10-172.16.16.99
-```
-
-RUN
-
-```
-kubectl apply -f ip_address_pool.yaml
-```
-
-**Edit ip_address_pool.yaml depending on your network layout**
-
-# Create a Deployment
-
-```
-kubctl apply -f nginx_deploy.yaml
-```
+# MetalLB Installed
 
 # Expose the Deployment as type LoadBalancer
 
@@ -70,10 +17,6 @@ RUN
 kubectl get svc -o wide
 ```
 
-`
-NAME        TYPE           CLUSTER-IP     EXTERNAL-IP     PORT(S)          AGE   SELECTOR
-nginx-web   LoadBalancer   10.xx.xx.xx   172.16.16.10   8080:30486/TCP   12h   app=nginx-web
-`
 
 From any of your baremetal servers, access the service via the external IP
 

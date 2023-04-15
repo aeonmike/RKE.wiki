@@ -351,9 +351,10 @@ Alternatively, if you are the root user, you can run:
 ```
 
 You should now deploy a pod network to the cluster.
+with one of the options listed at:
 
-``
-Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+```
+Run "kubectl apply -f [podnetwork].yaml" 
 ```
   
 https://kubernetes.io/docs/concepts/cluster-administration/addons/
@@ -367,7 +368,7 @@ and service account keys on each node and then running the following as root:
         --control-plane
 ```
 
-**Then you can join any number of worker nodes by running the following on each as root:**
+Then you can join any number of worker nodes by running the following on each as root:
 
 ```
 kubeadm join master.devsecops-academe.com:6443 --token 4xpzfa.nh0yf9hy0nmmyatl \

@@ -384,3 +384,87 @@ kubectl cluster-info
 kubectl get nodes
 ```
 
+---
+
+Check the nodes status from master node using kubectl command,
+
+$ kubectl get nodes
+
+
+
+As we can see nodes status is *NotReady*, so to make it active. We must install CNI (Container Network Interface) or network add-on plugins like Calico, Flannel and Weave-net.
+
+
+# Install Calico Pod Network Add-on
+
+Run following kubectl command to install Calico network plugin from the master node,
+
+
+```
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
+```
+
+
+
+# Install-Calico-Network-Add-on-cluster
+
+Verify the status of pods in kube-system namespace,
+
+```
+kubectl get pods -n kube-system
+```
+
+Check now on Nodes
+
+```
+kubectl get nodes
+```
+
+
+DEMO
+
+Above confirms that nodes are active node. Now, we can say that our Kubernetes cluster is functional.
+
+
+# Test Kubernetes Installation
+
+To test Kubernetes installation, let’s try to deploy nginx based application and try to access it.
+
+```
+kubectl create deployment nginx-app --image=nginx --replicas=2
+```
+
+Check the status of nginx-app deployment
+
+```
+kubectl get deployment nginx-app
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-app   2/2     2            2           68s
+```
+
+# Expose the deployment as NodePort,
+
+
+```
+kubectl expose deployment nginx-app --type=NodePort --port=80
+```
+
+service/nginx-app exposed
+
+
+# Run following commands to view service status
+
+```
+kubectl get svc nginx-app
+kubectl describe svc nginx-app
+```
+
+Use following command to access nginx based application,
+
+```
+curl http://<woker-node-ip-addres>:31246
+```
+
+```
+curl http://172.16.16.174:31246
+```

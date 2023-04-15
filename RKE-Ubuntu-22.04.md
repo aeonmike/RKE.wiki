@@ -139,7 +139,7 @@ sudo modprobe br_netfilter
 ```
 
 
-Set the following Kernel parameters for Kubernetes, run beneath [tee command](https://www.linuxtechi.com/tee-command-examples-in-linux/)
+Set the following Kernel parameters for Kubernetes, run beneath 
 
 ```
 sudo tee /etc/sysctl.d/kubernetes.conf <<EOF
@@ -155,6 +155,40 @@ Reload the above changes, run
 ```
 sudo sysctl --system
 
+```
+#  Install Container runtime (Master and Worker nodes)
+
+Install required packages
+
+```
+{
+sudo apt install -y curl gnupg2 software-properties-common apt-transport-https ca-certificates
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+}
+```
+
+# Install containerd
+
+```
+sudo apt update
+sudo apt install -y containerd.io
+```
+
+# Configure containerd and start service
+
+```
+sudo su -
+mkdir -p /etc/containerd
+containerd config default>/etc/containerd/config.toml
+```
+
+Restart containerd
+
+```
+sudo systemctl restart containerd
+sudo systemctl enable containerd
+systemctl status containerd
 ```
 
 # Install docker-ce runtime
@@ -297,6 +331,41 @@ Now, we are all set to initialize Kubernetes cluster. Run the following Kubeadm 
 ```
 sudo kubeadm init --control-plane-endpoint=master.devsecops-academe.com
 ```
+
+# ADM join
+
+Your Kubernetes control-plane has initialized successfully!
+
+To start using your cluster, you need to run the following as a regular user:
+
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Alternatively, if you are the root user, you can run:
+
+  export KUBECONFIG=/etc/kubernetes/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+**You can now join any number of control-plane nodes by copying certificate authorities**
+**and service account keys on each node and then running the following as root:**
+
+```
+  kubeadm join master.devsecops-academe.com:6443 --token 4xpzfa.nh0yf9hy0nmmyatl \
+        --discovery-token-ca-cert-hash sha256:044ba61f2048d6500768de8980cd85e285dc9ee8e4efe195bbb4555b6ac94f8c \
+        --control-plane
+```
+
+**Then you can join any number of worker nodes by running the following on each as root:**
+
+```
+**kubeadm join master.devsecops-academe.com:6443 --token 4xpzfa.nh0yf9hy0nmmyatl \**
+        **--discovery-token-ca-cert-hash sha256:044ba61f2048d6500768de8980cd85e285dc9ee8e4efe195bbb4555b6ac94f8c**
+```
+
 
 Output of above command,
  

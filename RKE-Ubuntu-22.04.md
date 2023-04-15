@@ -180,8 +180,7 @@ sudo apt install -y containerd.io
 Configure containerd so that it starts using systemd as cgroup.
 
 ```
-containerd config default | sudo tee /etc/containerd/config.toml >/dev/null 2>&1
-sudo sed -i 's/SystemdCgroup \= false/SystemdCgroup \= true/g' /etc/containerd/config.toml
+rm /etc/containerd/config.toml
 ```
 
 Restart and enable containerd service

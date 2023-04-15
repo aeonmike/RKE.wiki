@@ -147,7 +147,7 @@ The IP addresses can be defined by CIDR, by range, and both IPV4 and IPV6 addres
 ...
 spec:
   addresses:
-  - 192.168.1.0/24
+  - 172.16.16.0/24
 ```
 
 You can define multiple instances of IPAddressPoolin single definition. See example below:
@@ -156,7 +156,7 @@ You can define multiple instances of IPAddressPoolin single definition. See exam
 ...
 spec:
   addresses:
-  - 192.168.1.0/24
+  - 172.16.16.0/24
   - 172.20.20.30-172.20.20.50
   - fc00:f853:0ccd:e799::/124
 ```
@@ -202,7 +202,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-  - 192.168.1.30-192.168.1.50
+  - 172.16.16.10-172.16.16.99
 ---
 apiVersion: metallb.io/v1beta1
 kind: L2Advertisement

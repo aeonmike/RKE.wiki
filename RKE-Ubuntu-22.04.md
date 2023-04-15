@@ -102,7 +102,7 @@ nano /etc/hosts
 copy and paste
 
 ```
-172.16.16.173   master.devsecops-academe.com  master
+172.16.16.172   master.devsecops-academe.com  master
 172.16.16.174   worker1.devsecops-academe.com worker1
 172.16.16.175   worker2.devsecops-academe.com worker2
 ```

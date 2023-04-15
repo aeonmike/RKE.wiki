@@ -297,9 +297,18 @@ Install Kubernetes components like kubectl, kubelet and Kubeadm utility on all t
 sudo apt update
 sudo apt install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
+}
+```
+
+```
+sudo tee /etc/default/kubelet <<EOF
+KUBELET_EXTRA_ARGS="--cgroup-driver=cgroupfs"
+EOF
+```
+
+```
 systemctl enable kubelet
 systemctl restart kubelet
-}
 ```
 
 # Initialize Kubernetes cluster with Kubeadm command

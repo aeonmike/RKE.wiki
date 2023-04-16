@@ -349,8 +349,10 @@ web-server-service   LoadBalancer   10.104.209.218   192.168.1.30   80:30510/TCP
 ----
 # Example using kubectl
 
+```
 kubectl run my-nginx --image=nginx --replicas=2 --port=80
 kubectl expose deployment my-nginx --port=80 --type=LoadBalancer
 kubectl get services --watch
+```
 
 

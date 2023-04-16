@@ -76,6 +76,9 @@ sudo usermod -aG docker ${USER}
 ```
 
 # Using stable version 2.0
+Stable Rancher Version
+2.6.2
+2.5.12
 
 ```
 docker run -d --name=rancher-server --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:v2.0.5

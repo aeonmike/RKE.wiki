@@ -166,3 +166,7 @@ kubectl get namespace "cattle-system" -o json \
   | tr -d "\n" | sed "s/\"finalizers\": \[[^]]\+\]/\"finalizers\": []/" \
   | kubectl replace --raw /api/v1/namespaces/cattle-system/finalize -f -
 ```
+
+# Delete all un-used Docker images
+
+docker system prune -a

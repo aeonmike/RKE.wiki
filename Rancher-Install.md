@@ -1,3 +1,67 @@
+# Install using Helm
+
+
+1. Run the following command to add the Helm chart repository that contains charts to install Rancher:
+
+```
+helm repo add rancher-latest https://releases.rancher.com/server-charts/latest
+helm repo update
+```
+
+2. Run the following command to create a namespace for SUSE Rancher as cattle-system:
+
+```
+kubectl create ns cattle-system
+```
+
+**Option 1:**
+`Self Signed-Certificate`
+
+```
+helm install rancher rancher-latest/rancher \
+  --namespace cattle-system \
+  --set hostname=rancher.my.org
+```
+
+**Option 2:**
+
+`Using LetsEncrypt Free SSL Certificate`
+
+```
+helm install rancher rancher-latest/rancher \
+  --namespace cattle-system \
+  --set hostname=rancher.my.org \
+  --set ingress.tls.source=letsEncrypt \
+  --set letsEncrypt.email=me@example.org
+```
+
+**Option 3:**
+`Using SSL Certificate from file`
+
+```
+helm install rancher rancher-latest/rancher \
+  --namespace cattle-system \
+  --set hostname=rancher.my.org \
+  --set ingress.tls.source=secret
+```
+Browse to https://rancher.devsecops-academe.com
+ 
+Run the following command to check the cattle-system namespace for running pods to verify that the namespace is deployed correctly:
+
+```
+kubectl get pods –-namespace cattle-system
+```
+
+Result: Rancher is up and running.
+
+11. Go to https://rancher.devsecops-academe.com to access the UI
+
+------------------
+
+Note: If you have not install docker
+
+RUN this compound CLI
+
 ```
 {
 sudo apt update

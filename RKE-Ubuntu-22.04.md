@@ -155,23 +155,20 @@ Reload the above changes, run
 sudo sysctl --system
 
 ```
-#  Install Container runtime (Master and Worker nodes)
+#  Install Docker & Container runtime (Master and Worker nodes)
 
-Install required packages
+
+Add repo and Install packages
 
 ```
 {
+sudo apt update
 sudo apt install -y curl gnupg2 software-properties-common apt-transport-https ca-certificates
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-}
-```
-
-# Install containerd
-
-```
 sudo apt update
-sudo apt install -y containerd.io
+sudo apt install -y containerd.io docker-ce docker-ce-cli
+}
 ```
 
 # Configure containerd and start service
@@ -188,21 +185,6 @@ Restart containerd
 sudo systemctl restart containerd
 sudo systemctl enable containerd
 systemctl status containerd
-```
-
-# Install docker-ce runtime
-
-Add repo and Install packages
-
-```
-{
-sudo apt update
-sudo apt install -y curl gnupg2 software-properties-common apt-transport-https ca-certificates
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-sudo apt update
-sudo apt install -y containerd.io docker-ce docker-ce-cli
-}
 ```
 
 

@@ -156,8 +156,10 @@ kubectl get cs -o wide
 Troubleshooting Issues
 `
 
-STATUS: TERMINATING
+```
+**STATUS: TERMINATING**
 sample namespace: cattle-system
+```
 
 ```
 kubectl get namespace "cattle-system" -o json \

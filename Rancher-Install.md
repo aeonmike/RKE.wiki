@@ -20,7 +20,8 @@ kubectl create namespace cattle-system
 Add Rancher Helm Repository & Install Rancher
 
 ```
-helm repo add rancher-stable https://releases.rancher.com/server-charts/stable helm install rancher rancher-stable/rancher \
+helm repo add rancher-stable https://releases.rancher.com/server-charts/stable 
+helm install rancher rancher-stable/rancher \
   --namespace cattle-system \
   --set hostname=rancher.devsecops-academe.com
 ```

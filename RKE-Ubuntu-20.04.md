@@ -54,7 +54,7 @@ rke --version
 
 `nano /etc/hosts`
 
-COPY and PASTER
+COPY and PASTE
 
 ```
 172.16.16.108   rancherui.devsecops-academe.com  rancherui

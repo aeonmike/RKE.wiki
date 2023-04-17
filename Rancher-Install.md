@@ -1,6 +1,29 @@
 # Install using Helm
 
+Install Rancher on RKE Cluster
+When you have successfully provisioned your cluster, you can install Rancher following the below steps:
 
+# Install Cert Manager
+Rancher relies on [cert-manager](https://cert-manager.io/docs/) to issue certificates from Rancher’s own generated CA or to request Let’s Encrypt certificates.
+
+```
+kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.4.0/cert-manager.yaml
+```
+
+Create `cattle-system` Namespace
+Create the namespace where the Rancher Kubernetes application resources will be deployed.
+
+```
+kubectl create namespace cattle-system
+```
+
+Add Rancher Helm Repository & Install Rancher
+
+```
+helm repo add rancher-stable https://releases.rancher.com/server-charts/stable helm install rancher rancher-stable/rancher \
+  --namespace cattle-system \
+  --set hostname=rancher.devsecops-academe.com
+```
 1. Run the following command to add the Helm chart repository that contains charts to install Rancher:
 
 ```

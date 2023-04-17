@@ -177,7 +177,6 @@ sudo apt install -y containerd.io docker-ce=5:20.10.24~3-0~ubuntu-jammy docker-c
 # Configure containerd and start service
 
 ```
-sudo su -
 mkdir -p /etc/containerd
 containerd config default>/etc/containerd/config.toml
 ```

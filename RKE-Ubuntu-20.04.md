@@ -16,6 +16,18 @@ Master, etcd, worker	node3.devsecops-academe.com     172.16.16.104	Ubuntu 20.04	
 
 </pre>
 
+# Production Cluster
+
+Minimum Nodes
+**3 Node Cluster **
+**CPU:** 6 Intel Xeon
+**RAM:** 12Gb RAM
+`Add 10% for system overhead`
+_Each pod is typically deployed with 2 CPU and 4GB RAM which when multiplied by 3 yields:_
+
+https://github.com/aeonmike/RKE/blob/fe5b5625af90a400ad61953f07288b5497a8ecea/k8_cluster_physical.webp
+
+
 Password for the root account on all these virtual machines is kubeadmin
 Perform all the commands as root user unless otherwise specified
 

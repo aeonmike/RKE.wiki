@@ -34,6 +34,8 @@ If you want to try this in a virtualized environment on your workstation
 * Bring up all the virtual machines
 
 
+![Stable Version](https://github.com/aeonmike/RKE/blob/f08400940074e5e792b46b62a1688479d19daae6/Stable_Versions.png)
+
 Download RKE Binary
 
 Download the latest release from the Github releases page

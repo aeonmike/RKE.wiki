@@ -24,6 +24,11 @@ helm repo add rancher-stable https://releases.rancher.com/server-charts/stable h
   --namespace cattle-system \
   --set hostname=rancher.devsecops-academe.com
 ```
+
+---------
+
+Option 2: Long version
+
 1. Run the following command to add the Helm chart repository that contains charts to install Rancher:
 
 ```

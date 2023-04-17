@@ -217,7 +217,7 @@ Downloading kube config to your local machine On your host machine
 
 ```
 mkdir ~/.kube
-cp kube_config_cluster.yaml ~/.kube/config
+cp kube_config_cluster.yml ~/.kube/config
 ```
 
 Verifying the cluster

@@ -18,18 +18,22 @@ Master, etcd, worker	node3.devsecops-academe.com     172.16.16.104	Ubuntu 20.04	
 
 # Production Cluster
 
-Minimum Nodes
+## Minimum Nodes
 **3 Node Cluster **
+
 **CPU:** 6 Intel Xeon
+
 **RAM:** 12Gb RAM
+
 `Add 10% for system overhead`
+
 _Each pod is typically deployed with 2 CPU and 4GB RAM which when multiplied by 3 yields:_
 
-https://github.com/aeonmike/RKE/blob/fe5b5625af90a400ad61953f07288b5497a8ecea/k8_cluster_physical.webp
+![Production Server](https://github.com/aeonmike/RKE/blob/1f87e3af000106fe87ffb83f696022ae7efd4d81/k8_cluster_physical2.jpg)
 
 
-Password for the root account on all these virtual machines is kubeadmin
-Perform all the commands as root user unless otherwise specified
+* Password for the root account on all these virtual machines is Devsecops#2023 generated from our "rkesetup.sh"
+* Perform all the commands as root user unless otherwise specified
 
 Pre-requisites
 

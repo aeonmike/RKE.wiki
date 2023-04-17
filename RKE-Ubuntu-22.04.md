@@ -66,6 +66,16 @@ sudo apt -y full-upgrade
 ```
 The System will reboot, upon reboot continue to step
 
+
+# Real - Life Scenario : Production System Requirements
+
+`3 Node Cluster`
+Each pod is typically deployed with **2 CPU and 4GB RAM which when multiplied by 3 yields**:
+
+```Minimum node requirement: 6 CPU 12 GB RAM```
+```Add 10% for system overhead```
+
+
 ```
 Lab Setup
 •	Master Node:        172.16.16.172 – master.devsecops-academe.com

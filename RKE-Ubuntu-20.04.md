@@ -108,10 +108,12 @@ ssh-keygen -t rsa -b 2048
 
 The root password is VM pass you set
 
+`Note: password is **Devsecops#2023** if you run the ubuntu20_rkesetup.sh`
+
 ```
-ssh-copy-id root@172.16.16.102
-ssh-copy-id root@172.16.16.103
-ssh-copy-id root@172.16.16.104
+ssh-copy-id root@master
+ssh-copy-id root@worker1
+ssh-copy-id root@worker2
 ```
 
 # Prepare the kubernetes nodes (node1, node2, node3)

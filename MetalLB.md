@@ -3,13 +3,13 @@
 Get the latest MetalLB release tag:
 
 ```
-MetalLB_RTAG=$(curl -s https://api.github.com/repos/metallb/metallb/releases/latest|grep tag_name|cut -d '"' -f 4|sed 's/v//')
+metallb_devsecops=$(curl -s https://api.github.com/repos/metallb/metallb/releases/latest|grep tag_name|cut -d '"' -f 4|sed 's/v//')
 ```
 
 To check release tag use echo command:
 
 ```
-echo $MetalLB_RTAG
+echo $metallb_devsecops
 ```
 
 # Create directory where manifests will be downloaded to.

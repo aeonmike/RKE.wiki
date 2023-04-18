@@ -24,6 +24,7 @@ helm upgrade -i cert-manager jetstack/cert-manager --namespace cert-manager --cr
 
 ```
  helm upgrade -i rancher rancher-latest/rancher --create-namespace --namespace cattle-system --set hostname=rancher.devsecops-academe.com --set bootstrapPassword=Devsecops#2023 --set replicas=1
+```
 
 ---------
 

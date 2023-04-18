@@ -307,6 +307,12 @@ kubectl get cs
 
 ```
 
+Health check
+
+```
+kubectl get --raw='/readyz?verbose'
+```
+
 -----
 
 # Adding and Removing Nodes

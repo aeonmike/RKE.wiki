@@ -8,6 +8,7 @@ kubectl create secret docker-registry <SECRET_NAME> \
 --docker-email=<DOCKERHUB_EMAIL>
 ```
 
+Note: --docker-server= **docker.io**
 same CLI
 
 ```

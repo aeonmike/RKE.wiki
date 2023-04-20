@@ -1,3 +1,63 @@
+## Create a Kubernetes secret with your DockerHub credentials:
+
+```
+kubectl create secret docker-registry <SECRET_NAME> \
+--docker-server=<your-registry-server> \
+--docker-username=<DOCKERHUB_USERNAME> \
+--docker-password=<DOCKERHUB_PASSWORD> \
+--docker-email=<DOCKERHUB_EMAIL>
+```
+
+same CLI
+
 ```
 kubectl create secret docker-registry regcred --docker-server=<your-registry-server> --docker-username=<your-name> --docker-password=<your-pword> --docker-email=<your-email>
 ```
+
+**Replace <SECRET_NAME>, <DOCKERHUB_USERNAME>, <DOCKERHUB_PASSWORD>, and <DOCKERHUB_EMAIL> with your own values.**
+
+## Verify that the secret was created:
+
+```
+kubectl get secret <SECRET_NAME> --output=yaml
+```
+
+This command should output the YAML representation of the secret you just created.
+
+Add the secret to your Kubernetes deployment configuration:
+
+`nano deployment.yaml`
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myapp
+        image: myimage:latest
+      imagePullSecrets:
+      - name: <SECRET_NAME>
+```
+
+**Replace <SECRET_NAME> with the name of the secret you created in step 1.**
+
+## Apply the deployment configuration:
+
+kubectl apply -f <DEPLOYMENT_FILE>
+
+Replace <DEPLOYMENT_FILE> with the path to your deployment configuration file.
+
+After these steps, your Kubernetes deployment will be able to authenticate with DockerHub using the secret you created, and will be able to pull Docker images from your DockerHub account.
+
+

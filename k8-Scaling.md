@@ -102,7 +102,7 @@ kubectl describe pod <POD_NAME>
 ```
 
 ```
-kubectl describe pod myapp
+kubectl describe pod my-app
 ```
 
 This command will show us the details of the specified pod, including the new resource limits.

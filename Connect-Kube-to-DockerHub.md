@@ -9,6 +9,18 @@ kubectl create secret docker-registry <SECRET_NAME> \
 ```
 
 Note: --docker-server= **docker.io**
+
+sample
+
+```
+kubectl create secret docker-registry mydockerhub \
+--docker-server=docker.io \
+--docker-username=mikejc30 \
+--docker-password=YourStrongPassword \
+--docker-email=mike.cabalin@gmail.com
+```
+
+
 same CLI
 
 ```

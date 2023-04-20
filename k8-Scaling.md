@@ -1,3 +1,8 @@
+# K8 Scaling
+
+![Scale](https://github.com/aeonmike/RKE/blob/0c52803e074e0f04a0b042bf9f04b1c0ae8742e6/scale_summary.png)
+
+
 ## Vertical Scaling
 
 `Vertical scaling is the process of increasing the capacity of an existing resource. Examples include adding CPU or RAM to an existing virtual machine or adding storage to an existing database instance.`

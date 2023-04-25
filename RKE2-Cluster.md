@@ -1,4 +1,17 @@
-Installing RKE2 Kubernetes
+# RKE2 Overview
+
+```
+RKE2 is a lightweight Kubernetes distribution that is designed to be secure, easy to install, and easy to manage. RKE2 is based on the Rancher Kubernetes Engine (RKE), which is a popular Kubernetes installer and cluster management tool.
+
+RKE2 is built with security in mind, and includes several features that help to enhance the security of Kubernetes clusters. For example, RKE2 uses containerd as its container runtime, which provides additional isolation and security features compared to other container runtimes. Additionally, RKE2 includes built-in support for popular security tools like CIS benchmarks, Sysdig Falco, and Istio.
+
+One of the key benefits of RKE2 is its ease of use. RKE2 can be installed on a wide range of operating systems and platforms, including bare metal, virtual machines, and cloud providers. RKE2 also includes a web-based dashboard and command-line tools that make it easy to manage Kubernetes clusters.
+
+Overall, RKE2 is a powerful and user-friendly Kubernetes distribution that is well-suited for a wide range of deployment scenarios.
+```
+
+
+# Installing RKE2 Kubernetes
 
 Set up a Highly Available Kubernetes Cluster using Rancher RKE
 Follow this documentation to set up a highly available Kubernetes cluster on Ubuntu 20.04 LTS machines using Rancher's RKE.

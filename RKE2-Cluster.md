@@ -16,7 +16,7 @@ PFsenese FW	        pf.devsecops-academe.com        172.16.16.1	FreeBSD	        
 Jenkins	                jenkins.devsecops-academe.com	172.16.16.110	Ubuntu 22.04	2G	2
 docker	                docker.devsecops-academe.com	172.16.16.109	Ubuntu 22.04	2G	2
 Rancher UI	        rancherui.devsecops-academe.com	172.16.16.108	Ubuntu 22.04	2G	2
-Master, etcd, worker	master.devsecops-academe.com    172.16.16.172	Ubuntu 22.04	2G	2
+Master, etcd, worker	master.devsecops-academe.com    172.16.16.173	Ubuntu 22.04	2G	2
 worker	                worker1.devsecops-academe.com   172.16.16.174	Ubuntu 22.04	2G	2
 worker	                worker2.devsecops-academe.com   172.16.16.175	Ubuntu 22.04	2G	2
 
@@ -54,7 +54,7 @@ ssh-keygen -t rsa -b 2048
 The root password is VM pass you set
 
 ```
-ssh-copy-id root@172.16.16.172
+ssh-copy-id root@172.16.16.173
 ssh-copy-id root@172.16.16.174
 ssh-copy-id root@172.16.16.175
 ```
@@ -84,7 +84,7 @@ Each pod is typically deployed with **2 CPU and 4GB RAM which when multiplied by
 
 ```
 Lab Setup
-•	Master Node:        172.16.16.172 – master.devsecops-academe.com
+•	Master Node:        172.16.16.173 – master.devsecops-academe.com
 •	First Worker Node:  172.16.16.174 – worker1.devsecops-academe.com
 •	Second Worker Node: 172.16.16.175 – worker2.devsecops-academe.com
 ```
@@ -118,7 +118,8 @@ nano /etc/hosts
 copy and paste
 
 ```
-172.16.16.172   master.devsecops-academe.com  master
+127.0.0.1       localhost.localdomain         localhost
+172.16.16.173   master.devsecops-academe.com  master
 172.16.16.174   worker1.devsecops-academe.com worker1
 172.16.16.175   worker2.devsecops-academe.com worker2
 ```

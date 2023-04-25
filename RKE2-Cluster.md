@@ -365,3 +365,22 @@ Repeat the same command on your third RKE2 server node.
 ## Confirm that RKE2 is Running
 
 Once you've launched the rke2 server process on all server nodes, ensure that the cluster has come up properly with
+
+```
+mkdir ~/.kube
+cp /etc/rancher/rke2/rke2.yaml ~/.kube/config
+```
+
+## Verifying the cluster
+
+```
+kubectl cluster-info
+kubectl get nodes
+kubectl get cs
+```
+
+## Health check
+
+```
+kubectl get --raw='/readyz?verbose'
+```

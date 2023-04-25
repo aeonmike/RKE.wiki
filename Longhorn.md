@@ -1,3 +1,102 @@
+# Kubernetes Storage
+
+In Kubernetes, storage refers to the persistent storage resources that are used to store data for applications running in a Kubernetes cluster. These storage resources can be used by applications to store data that needs to be preserved even if the application or pod is deleted or moved to a different node in the cluster.
+
+**Kubernetes provides several types of storage resources, including:**
+
+1. Volumes: A volume is a directory that is accessible to the containers in a pod. Volumes can be backed by different storage types, including local disk, network file systems, and cloud storage providers. Volumes can be used to store data that needs to be shared across containers within a pod or across pods within a node.
+
+1. PersistentVolumes (PVs): A PersistentVolume is a piece of storage in the cluster that has been provisioned by an administrator or a dynamic provisioner. PVs can be used by PVCs to request and consume storage resources in the cluster.
+
+1. PersistentVolumeClaims (PVCs): A PersistentVolumeClaim is a request for storage resources that is made by a pod or a container. A PVC is used to dynamically provision a PV based on the StorageClass defined in the PVC template.
+
+1. StorageClasses: A StorageClass is an object that defines the type of storage that will be used by PVCs in a Kubernetes cluster. A StorageClass defines the provisioner, parameters, reclaim policy, and mount options for the underlying storage.
+
+1. StatefulSets: A StatefulSet is a type of controller that is used to manage stateful applications in a Kubernetes cluster. StatefulSets use PVCs to manage the storage resources needed by the stateful application.
+
+**Kubernetes provides several benefits when it comes to storage, including:**
+
+* Dynamic Provisioning: Kubernetes enables dynamic provisioning of storage resources, which means that storage resources can be automatically provisioned when a PVC is created.
+
+* Portability: Kubernetes provides a consistent storage API, which enables storage resources to be used across different cloud providers and on-premises environments.
+
+* Resiliency: Kubernetes provides features like replication and failover, which enable applications to continue running even if a node or a pod fails.
+
+* Security: Kubernetes provides security features like role-based access control (RBAC) and network policies, which help to secure the storage resources in the cluster.
+
+Overall, Kubernetes provides a powerful and flexible storage infrastructure that is well-suited for a wide range of application deployment scenarios.
+
+## k8 Volumes
+
+**Kubernetes provides several types of volumes, including:**
+
+* EmptyDir: An EmptyDir volume is a temporary volume that is created when a pod is created and deleted when the pod is deleted. EmptyDir volumes can be used to share files between containers in a pod.
+
+* HostPath: A HostPath volume is a volume that is mounted from the host node's filesystem. HostPath volumes can be used to share data between pods running on the same node.
+
+* ConfigMap: A ConfigMap volume is a volume that is populated with data from a ConfigMap object. ConfigMap volumes can be used to store configuration data that needs to be shared across containers within a pod.
+
+* Secret: A Secret volume is a volume that is populated with data from a Secret object. Secret volumes can be used to store sensitive information, such as passwords and API keys.
+
+* PersistentVolumeClaim (PVC): A PVC volume is a volume that is dynamically provisioned by Kubernetes. PVC volumes can be used to store data that needs to be preserved even if the pod is deleted or moved to a different node.
+
+## PersistentVolume (PV) 
+
+In Kubernetes, a PersistentVolume (PV) is a piece of storage in the cluster that has been provisioned by an administrator or a dynamic provisioner. PVs can be used by PersistentVolumeClaims (PVCs) to request and consume storage resources in the cluster.
+
+A PV is a cluster-level resource that represents a physical piece of storage in the underlying storage infrastructure, such as a disk in a storage array, a network file system (NFS), or a cloud storage provider. A PV can be accessed by one or more PVCs, which are used to request a specific amount of storage from the PV.
+
+When a PVC is created, it can request a specific amount of storage from a PV using the StorageClass defined in the PVC template. The PV that matches the StorageClass is then bound to the PVC, and the requested amount of storage is allocated to the PVC.
+
+A PV can have several properties, including:
+
+* Capacity: The amount of storage that is available in the PV.
+
+* Access modes: The access modes that are supported by the PV, such as ReadWriteOnce, ReadOnlyMany, or ReadWriteMany.
+
+* StorageClass: The StorageClass that is associated with the PV.
+
+* Reclaim policy: The policy that is used to reclaim the PV when it is no longer needed, such as Retain, Delete, or Recycle.
+
+* Volume mode: The mode that is used to mount the PV to the container, such as file or block.
+
+## Volume Access Mode
+
+The access modes in Kubernetes are used to specify how a PersistentVolume (PV) can be accessed by the pods that use it. There are three access modes supported by Kubernetes:
+
+* ReadWriteOnce (RWO): This access mode allows the volume to be mounted as read-write by a single node in the cluster. This is useful for scenarios where a volume needs to be mounted as read-write by a single pod at a time, such as in a database cluster.
+
+* ReadOnlyMany (ROX): This access mode allows the volume to be mounted as read-only by multiple nodes in the cluster. This is useful for scenarios where a volume needs to be shared as read-only across multiple pods, such as in a content delivery network.
+
+* ReadWriteMany (RWX): This access mode allows the volume to be mounted as read-write by multiple nodes in the cluster. This is useful for scenarios where a volume needs to be shared as read-write across multiple pods, such as in a file sharing application.
+
+The access mode is specified when the PersistentVolume is created, and it is used to restrict the types of PersistentVolumeClaims (PVCs) that can be bound to the PV. For example, if a PV is created with ReadWriteOnce access mode, only PVCs with the ReadWriteOnce access mode can be bound to it.
+
+It's important to note that the access mode of a PV is a property of the PV itself, and it cannot be changed after the PV has been created. This means that the access mode of a PV should be carefully chosen based on the requirements of the application that will use it.
+
+Overall, the access modes in Kubernetes provide a flexible and scalable way to manage access to PersistentVolumes in a Kubernetes cluster, making it easier to run stateful applications that require persistent storage.
+
+## PV Reclaim Policy
+
+In Kubernetes, the Reclaim Policy is a property of a PersistentVolume (PV) that determines what should happen to the PV's storage resources when the corresponding PersistentVolumeClaim (PVC) is deleted.
+
+There are three available Reclaim Policies in Kubernetes:
+
+* Retain: This policy allows the PV to remain in the cluster after the PVC is deleted. This means that the data stored in the PV is retained, and it can be manually recovered or deleted by an administrator.
+
+* Delete: This policy causes the PV to be deleted automatically when the PVC is deleted. This means that the data stored in the PV is permanently deleted, and it cannot be recovered.
+
+* Recycle: This policy is now deprecated in favor of the dynamic provisioning feature provided by StorageClasses. The Recycle policy caused the PV to be formatted and returned to a clean state after the PVC was deleted. However, this policy is not recommended as it may not work correctly with all storage types.
+
+The Reclaim Policy is specified when the PV is created, and it cannot be changed after the PV has been created. It is important to choose the correct Reclaim Policy based on the needs of the application and the data stored in the PV. For example, a Retain policy should be used when the data is valuable and needs to be preserved even after the PVC is deleted, while a Delete policy should be used when the data is disposable and does not need to be retained.
+
+Overall, the Reclaim Policy in Kubernetes provides a way to manage the lifecycle of PersistentVolumes and the data stored in them, making it easier to manage and allocate storage resources in a Kubernetes cluster.
+
+
+
+Regenerate response
+
+
 # How Longhorn works
 
 Longhorn is an official CNCF project that delivers a powerful cloud-native distributed storage platform for Kubernetes that can run anywhere. When combined with Rancher, Longhorn makes the deployment of highly available persistent block storage in your Kubernetes environment easy, fast and reliable.

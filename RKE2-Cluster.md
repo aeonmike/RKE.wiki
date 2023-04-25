@@ -3,6 +3,10 @@ Installing RKE2 Kubernetes
 Set up a Highly Available Kubernetes Cluster using Rancher RKE
 Follow this documentation to set up a highly available Kubernetes cluster on Ubuntu 20.04 LTS machines using Rancher's RKE.
 
+# RKE Stable Matrix
+
+![RKE2 Stable Matrix](https://github.com/aeonmike/RKE/blob/d38f3ef078d33051a607863456e225e780f67ba7/RKE2_matrix.png)
+
 This documentation guides you in setting up a cluster with three nodes all of which play master, etcd and worker role.
 
 Virtual Environment

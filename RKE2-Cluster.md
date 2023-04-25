@@ -67,10 +67,9 @@ Prepare node1 and clone for node2 & node3
 {
 sudo apt update
 sudo apt -y full-upgrade
-[ -f /var/run/reboot-required ] && sudo reboot -f
 }
 ```
-The System will reboot, upon reboot continue to step
+The System will reboot if needed continue to step
 
 
 # Real - Life Scenario : Production System Requirements

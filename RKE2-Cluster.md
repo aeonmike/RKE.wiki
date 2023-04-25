@@ -281,25 +281,27 @@ sudo apt-add-repository "deb http://apt.kubernetes.io/ kubernetes-xenial main"
 
 Note: At time of writing this guide, Xenial is the latest Kubernetes repository but when repository is available for Ubuntu 22.04 (Jammy Jellyfish) then you need replace xenial word with ‘jammy’ in ‘apt-add-repository’ command.
 
-# Install Kubernetes components Kubectl, kubeadm & kubelet
+# Install Kubernetes components Kubectl
 
-Install Kubernetes components like kubectl, kubelet and Kubeadm utility on all the nodes. Run following set of commands,
+Install Kubernetes components like kubectl utility on all the nodes. Run following set of commands,
 
 
 ```
 
 {
 sudo apt update
-sudo apt install -y kubelet kubeadm kubectl
-sudo apt-mark hold kubelet kubeadm kubectl
+sudo apt install -y kubectl
+sudo apt-mark hold kubectl
 }
 ```
 
+## Setup the 3 Node Cluster 
 
+`Install Kubernetes and Set up the RKE2 Server`
 
-1. Install Kubernetes and Set up the RKE2 Server
 RKE2 server runs with embedded etcd so you will not need to set up an external datastore to run in HA mode.
 
+## 1-MASTER NODE
 On the first node, you should set up the configuration file with your own pre-shared secret as the token. The token argument can be set on startup.
 
 If you do not specify a pre-shared secret, RKE2 will generate one and place it at /var/lib/rancher/rke2/server/node-token.
@@ -308,46 +310,58 @@ To avoid certificate errors with the fixed registration address, you should laun
 
 First, you must create the directory where the RKE2 config file is going to be placed:
 
+```
 mkdir -p /etc/rancher/rke2/
+```
 
 Next, create the RKE2 config file at /etc/rancher/rke2/config.yaml using the following example:
 
+```
+nano /etc/rancher/rke2/config.yaml
+```
+```
 token: my-shared-secret
 tls-san:
-  - my-kubernetes-domain.com
-  - another-kubernetes-domain.com
+  - devsecops-academe.com
+  
+```
 
 After that, you need to run the install command and enable and start rke2:
 
+```
+{
 curl -sfL https://get.rke2.io | INSTALL_RKE2_CHANNEL=v1.20 sh -
 systemctl enable rke2-server.service
 systemctl start rke2-server.service
+}
+```
 
-To join the rest of the nodes, you need to configure each additional node with the same shared token or the one generated automatically. Here is an example of the configuration file:
+## Worker Nodes
 
+**To join the rest of the nodes, you need to configure each additional node with the same shared token or the one generated automatically. Here is an example of the configuration file:**
+
+```
+nano /etc/rancher/rke2/config.yaml
+```
+```
     token: my-shared-secret
-    server: https://<DNS-DOMAIN>:9345
+    server: https://master.devsecops-academe:9345
     tls-san:
-      - my-kubernetes-domain.com
-      - another-kubernetes-domain.com
+      - devsecops-academe
+```
 
-After that, you need to run the installer and enable, then start, rke2:
+`After that, you need to run the installer and enable, then start, rke2:`
 
+```
+{
     curl -sfL https://get.rke2.io | sh -
     systemctl enable rke2-server.service
     systemctl start rke2-server.service
+}
+```
 
 Repeat the same command on your third RKE2 server node.
-2. Confirm that RKE2 is Running
+
+## Confirm that RKE2 is Running
+
 Once you've launched the rke2 server process on all server nodes, ensure that the cluster has come up properly with
-
-/var/lib/rancher/rke2/bin/kubectl \
-        --kubeconfig /etc/rancher/rke2/rke2.yaml get nodes
-You should see your server nodes in the Ready state.
-
-Then test the health of the cluster pods:
-
-/var/lib/rancher/rke2/bin/kubectl \
-        --kubeconfig /etc/rancher/rke2/rke2.yaml get pods --all-namespaces
-
-Result: You have successfully set up a RKE2 Kubernetes cluster.

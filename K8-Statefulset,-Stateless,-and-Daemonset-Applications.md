@@ -17,6 +17,16 @@ Stateful applications, on the other hand, require persistent storage to maintain
 In summary, stateless applications do not require persistent storage and can be easily scaled and replicated, while stateful applications rely on persistent storage and require special considerations for managing their state and data across instances.
 
 
+## Daemonsets Applications
+
+In Kubernetes, a DaemonSet is a type of workload that ensures a copy of a specific pod is running on each node within a cluster. It is designed to run a single instance of a pod on every node or a subset of nodes in the cluster, rather than managing replicas like Deployments or ReplicaSets.
+
+DaemonSets are commonly used for deploying system-level services or agents that need to be available on every node in the cluster. Some typical use cases for DaemonSets include:
+
+* Log collectors: Agents that collect logs from node-level sources and send them to a centralized logging system.
+* Monitoring agents: Components that gather metrics and monitoring data from individual nodes and expose them to a monitoring system.
+* Networking components: Agents responsible for network configuration or providing network-related services on each node.
+* Security agents: Tools that perform security-related tasks, such as scanning containers or managing access controls, on each node.
 
 
 # Running Statefulset Applications
@@ -318,3 +328,42 @@ kubectl apply -f stateless-app-deployment.yaml
 Kubernetes will create the necessary resources (e.g., pods) based on the deployment configuration, and the specified number of replicas of the stateless application will be deployed and managed within the cluster.
 
 Remember to replace my-app-image:latest with the actual image name and version of your stateless application. You can also modify other parameters according to your specific requirements, such as resource limits, environment variables, or additional container specifications.
+
+# Running Daemonsets Applications
+
+```
+nano daemonset-app-deployment.yaml
+```
+
+```
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: my-daemonset-app
+spec:
+  selector:
+    matchLabels:
+      app: my-daemonset-app
+  template:
+    metadata:
+      labels:
+        app: my-daemonset-app
+    spec:
+      containers:
+      - name: my-app-container
+        image: my-app-image:latest  # Replace with your container image
+        ports:
+        - containerPort: 80  # Port your application listens on
+```
+
+In this example, a DaemonSet resource is defined to ensure that the specified application is running on all nodes of the Kubernetes cluster. The DaemonSet creates and maintains one instance of the application container on each node.
+
+To deploy this YAML file, save it to a file (e.g., daemonset-app-deployment.yaml) and run the following command:
+
+```
+kubectl apply -f daemonset-app-deployment.yaml
+```
+
+Kubernetes will create the necessary resources, and the specified application container will be deployed as a DaemonSet, running on each node of the cluster.
+
+Make sure to replace my-app-image:latest with the actual image name and version of your application. You can also modify other parameters according to your specific requirements, such as resource limits, environment variables, or additional container specifications.

@@ -153,6 +153,12 @@ apt update && apt install -y docker-ce=5:20.10.0~3-0~ubuntu-focal docker-ce-cli=
 }
 ```
 
+# Enable Kubernetes storage dependency (Longhorn)
+
+{
+sudo apt install nfs-common -y
+sudo systemctl enable iscsid
+}
 
 
 # Install RKE on the cluster manager host

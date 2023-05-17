@@ -163,6 +163,7 @@ spec:
 
 ## CIDR
 
+```
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
@@ -173,10 +174,11 @@ spec:
   - 192.168.100.0/24
   - 192.168.200.0/24
   - 192.168.255.1-192.168.255.5
-
+```
 
 ## RESERVE IP
 
+```
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
@@ -186,10 +188,11 @@ spec:
   addresses:
   - 10.0.100.0/28
   autoAssign: false
-
+```
 
 ## IP RANGES
 
+```
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
@@ -201,7 +204,7 @@ spec:
   addresses:
   - 172.16.16.10-172.16.16.99
   - 172.16.16.180-172.16.16.254
-
+```
 
 Announce service IPs after creation
 

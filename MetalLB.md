@@ -22,7 +22,7 @@ cd ~/metallb
 # Download MetalLB installation manifest:
 
 ```
-wget https://raw.githubusercontent.com/metallb/metallb/v$MetalLB_RTAG/config/manifests/metallb-native.yaml
+wget https://raw.githubusercontent.com/metallb/metallb/v$metallb_devsecops/config/manifests/metallb-native.yaml
 ```
 
 #Below are the components in the manifest file:

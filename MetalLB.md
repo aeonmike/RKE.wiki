@@ -270,7 +270,7 @@ Metadata:
   UID:               9ef543a2-a96f-4383-893e-2cd0ea1d8cbe
 Spec:
   Addresses:
-    192.168.1.30-192.168.1.50
+    172.16.16.10-172.16.16.99
   Auto Assign:       true
   Avoid Buggy I Ps:  false
 Events:              <none>
@@ -342,7 +342,7 @@ Let’s check the IP assigned by Load Balancer to the service:
 ```
 $ kubectl get svc -n web
 NAME                 TYPE           CLUSTER-IP       EXTERNAL-IP    PORT(S)        AGE
-web-server-service   LoadBalancer   10.104.209.218   192.168.1.30   80:30510/TCP   105s
+web-server-service   LoadBalancer   10.104.209.218   172.16.16.99   80:30510/TCP   105s
 ```
 
 

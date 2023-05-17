@@ -185,7 +185,7 @@ copy and paste
 ```
 nodes:
   # Controlplane & Etcd nodes
-  - address: 172.16.16.172
+  - address: 172.16.16.173
     user: root
     role:
       - controlplane

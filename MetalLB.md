@@ -161,6 +161,48 @@ spec:
   - fc00:f853:0ccd:e799::/124
 ```
 
+## CIDR
+
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: devsecops-cidr
+  namespace: metallb-system
+spec:
+  addresses:
+  - 192.168.100.0/24
+  - 192.168.200.0/24
+  - 192.168.255.1-192.168.255.5
+
+
+## RESERVE IP
+
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: decsecops-reserved
+  namespace: metallb-system
+spec:
+  addresses:
+  - 10.0.100.0/28
+  autoAssign: false
+
+
+## IP RANGES
+
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  namespace: metallb-system
+  name: devsecops-range
+  labels: 
+    zone: local
+spec:
+  addresses:
+  - 172.16.16.10-172.16.16.99
+  - 172.16.16.180-172.16.16.254
+
+
 Announce service IPs after creation
 
 This is a sample configuration used to advertise all IP address pools created in the cluster.

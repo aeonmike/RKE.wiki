@@ -227,7 +227,7 @@ spec:
   selector:
     app: longhorn-ui
   type: LoadBalancer
-  loadBalancerIP: 172.16.16.201
+  loadBalancerIP: 172.16.16.99
   ports:
     - name: http
       protocol: TCP
@@ -246,7 +246,7 @@ kubectl get svc --all-namespaces | grep longhorn-ingress-lb
 ```
 
 ```
-longhorn-system   longhorn-ingress-lb        LoadBalancer   10.43.238.251   172.16.16.201   80:30405/TCP
+longhorn-system   longhorn-ingress-lb        LoadBalancer   10.43.238.251   172.16.16.99   80:30405/TCP
 ```
 
 

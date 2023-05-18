@@ -137,7 +137,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-  - 172.16.16.10-172.16.16.99
+  - 172.16.16.0/24
 ```
 
 The IP addresses can be defined by CIDR, by range, and both IPV4 and IPV6 addresses can be assigned.

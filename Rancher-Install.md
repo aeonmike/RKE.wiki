@@ -23,26 +23,10 @@ helm upgrade -i cert-manager jetstack/cert-manager --namespace cert-manager --cr
 # Helm install rancher
 
 ```
- helm upgrade -i rancher rancher-latest/rancher --create-namespace --namespace cattle-system --set hostname=rancher.devsecops-academe.com --set bootstrapPassword=Devsecops#2023 --set replicas=1 --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=mike.cabalin@gmail.com
+ helm upgrade -i rancher rancher-latest/rancher --create-namespace --namespace cattle-system --set hostname=rancher.devsecops-academe.com --set bootstrapPassword=Devsecops#2023 --set replicas=3 --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=mike.cabalin@gmail.com
 ```
 
----------
 
-```Map the DNS to one of your Worker node IPs and access the URL in your Production Env```
-
-
-`Using SSL Certificate from file`
-
-mkdir folder
-download all the SSL cert to /folder
-```
-helm install rancher rancher-latest/rancher \
-  --namespace cattle-system \
-  --set hostname=rancher.my.org \
-  --set ingress.tls.source=folder
-```
-Browse to https://rancher.devsecops-academe.com
- 
 Run the following command to check the cattle-system namespace for running pods to verify that the namespace is deployed correctly:
 
 ```
@@ -51,130 +35,47 @@ kubectl get pod –n cattle-system
 
 Result: Rancher is up and running.
 
+```
+kubectl get pods --namespace cert-manager
+  NAME                                      READY   STATUS    RESTARTS   AGE
+  cert-manager-56b686b465-hlt8s             1/1     Running   0          25s
+  cert-manager-cainjector-75c94654d-rc4g8   1/1     Running   0          25s
+  cert-manager-webhook-69bd5c9d75-9nvvs     1/1     Running   0          25s
+```
+
+```
+kubectl -n cattle-system rollout status deploy/rancher
+```
+
+```
+kubectl -n cattle-system get deploy rancher
+  NAME      DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+  rancher   3         3         3            3           3m
+```
+  
+## Check Running Service
+
+```
+kubectl get svc -n cattle-system
+  NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+  rancher           ClusterIP   10.100.77.253   <none>        80/TCP,443/TCP   5m37s
+  rancher-webhook   ClusterIP   10.100.168.69   <none>        443/TCP          2m57s
+  webhook-service   ClusterIP   10.100.88.79    <none>        443/TCP          2m57s
+```
+
+**Update the Type to LoadBalancer from ClusterIP for service rancher.**
+
+```
+kubectl edit svc rancher -n cattle-system
+```
+
+service/rancher edited
+
+```
+kubectl get svc -n cattle-system
+```
+
+
 Go to https://rancher.devsecops-academe.com to access the UI
 
-------------------
 
-
-
-
-
-# Running RANCHER using Docker
-Note: If you have not install docker
-
-RUN this compound CLI
-
-```
-{
-sudo apt update
-sudo apt install apt-transport-https ca-certificates curl software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-sudo apt update
-apt-cache policy docker-ce
-sudo apt install docker-ce
-sudo usermod -aG docker ${USER}
-}
-```
-
-# Using stable version 2.0
-Stable Rancher Version
-2.6.2
-2.5.12
-v2.5.7
-
-```
-docker run -d --name=rancher-server --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:v2.0.5
-```
-
-
-```
-docker run -d --name=rancher-server --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:v2.5.7
-```
-
-# if using a rancher latest/stable
-
-`LATEST`
-
-```
-docker run -d --name=rancher-devops --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:latest
-```
-
-`STABLE`
-
-```
-docker run -d --name=rancher-devops --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:stable
-```
-
-CHECK running Docker
-
-```
-docker ps -a
-```
-
-```
-docker ps -a
-CONTAINER ID   IMAGE                    COMMAND           CREATED              STATUS              PORTS                                      NAMES
-c22694f57387   rancher/rancher:latest   "entrypoint.sh"   About a minute ago   Up About a minute   0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp   rancher-server
-```
-
-on docker container-id "change"
-
-```
-docker logs  c22694f57387  2>&1 | grep "Bootstrap Password:"
-```
-
-2023/04/09 08:06:59 [INFO] Bootstrap Password: **mr5kc5vkn2pcrkt2n28ptplgqlbpgmmqn9d5mrx5ft8czdk6rq8jg5**
-
-
-
-# Run Rancher with Letsencrypt
-
-* First create a port forwarding in your firewall to the rancher server : 80, 443
-
-* Purchase a valid domain 
-
-* On your Linux Server install docker and ensure it can access the WWW
-
-```
-docker run -d --name=rancher-server --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:latest --acme-domain rancher.devsecops-academe.com
-```
-
------------
-
-# Delete cluster on nodes
-
-```
-docker rm -vf $(docker ps -aq)
-```
-
-# Check cluster health
-
-```
-kubectl get --raw='/readyz?verbose'
-```
-
-```
-kubectl get cs -o wide
-```
-
----
-
-`
-Troubleshooting Issues
-`
-
-```
-**STATUS: TERMINATING**
-sample namespace: cattle-system
-```
-
-```
-kubectl get namespace "cattle-system" -o json \
-  | tr -d "\n" | sed "s/\"finalizers\": \[[^]]\+\]/\"finalizers\": []/" \
-  | kubectl replace --raw /api/v1/namespaces/cattle-system/finalize -f -
-```
-
-# Delete all un-used Docker images
-
-docker system prune -a

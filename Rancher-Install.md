@@ -23,7 +23,7 @@ helm upgrade -i cert-manager jetstack/cert-manager --namespace cert-manager --cr
 # Helm install rancher
 
 ```
- helm upgrade -i rancher rancher-latest/rancher --create-namespace --namespace cattle-system --set hostname=rancher.devsecops-academe.com --set bootstrapPassword=Devsecops#2023 --set replicas=1 --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=me@example.org
+ helm upgrade -i rancher rancher-latest/rancher --create-namespace --namespace cattle-system --set hostname=rancher.devsecops-academe.com --set bootstrapPassword=Devsecops#2023 --set replicas=1 --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=mike.cabalin@gmail.com
 ```
 
 ---------
@@ -54,6 +54,10 @@ Result: Rancher is up and running.
 Go to https://rancher.devsecops-academe.com to access the UI
 
 ------------------
+
+
+
+
 
 # Running RANCHER using Docker
 Note: If you have not install docker

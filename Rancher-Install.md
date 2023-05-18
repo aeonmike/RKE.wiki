@@ -78,4 +78,8 @@ kubectl get svc -n cattle-system
 
 Go to https://rancher.devsecops-academe.com to access the UI
 
+## Restarting Pods rollout
+
+kubectl -n cattle-system rollout restart deploy/rancher
+
 

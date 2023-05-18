@@ -235,7 +235,7 @@ spec:
       targetPort: http
 ```
 
-I have chosen IP address 172.16.16.201 for the UI. Next apply and check it out.
+I have chosen IP address 172.16.16.99 for the UI. Next apply and check it out.
 
 ```
 kubectl apply -f longhorn-service.yaml
@@ -250,7 +250,11 @@ longhorn-system   longhorn-ingress-lb        LoadBalancer   10.43.238.251   172.
 ```
 
 
-We need to add our mounted storage as a disk for Longhorn. Navigate to Node via the web UI. You need to do this for each node. Click on Operation -> Edit node and disks:
+We need to add our mounted storage as a disk for Longhorn. Navigate to Node via the web UI. 
+
+http://172.16.16.99
+
+You need to do this for each node. Click on Operation -> Edit node and disks:
 
 ## Longhorn disk settings
 

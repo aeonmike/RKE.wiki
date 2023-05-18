@@ -30,7 +30,7 @@ helm upgrade -i cert-manager jetstack/cert-manager --namespace cert-manager --cr
 Run the following command to check the cattle-system namespace for running pods to verify that the namespace is deployed correctly:
 
 ```
-kubectl get pod –n cattle-system
+kubectl get all –n cattle-system
 ```
 
 Result: Rancher is up and running.

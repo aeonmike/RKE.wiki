@@ -489,3 +489,25 @@ kubectl apply -f pvc.yaml -f configmap.yaml -f statefulset.yaml
 * The PostgreSQL container will use the PVC for data storage, ensuring persistence.
 
 **Your stateful PostgreSQL application will now be deployed with Longhorn PVCs, providing persistent storage for the database.**
+
+-------
+
+# YAML Settings to change to set type of Deployment
+
+# Stateless App YAML
+
+apiVersion: apps/v1
+**kind: Deployment**
+
+# Statefulset App YAML
+
+apiVersion: apps/v1
+**kind: StatefulSet**
+
+# Statefulset App YAML
+
+apiVersion: apps/v1
+**kind: DaemonSet**
+
+
+

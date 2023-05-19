@@ -14,7 +14,7 @@ kubectl run mypod --image=nginx:latest \
 
 This will create mypod.yaml
 
-## Create a Pod service YAML
+## Create a NODEPORT service YAML
 
 Create a service type nodeport with port 30001 with service to pod TCP port mapping on port 80.
 
@@ -23,6 +23,16 @@ kubectl create service nodeport mypod \
     --tcp=80:80 \
     --node-port=30001 \
     --dry-run=client -o yaml > mypod-service.yaml
+```
+
+## Create Loadbalancer YAML
+
+```
+kubectl create service loadbalancer <service-name> --tcp=<port>:<target-port> --dry-run=client -o yaml > file.yaml
+```
+
+```
+kubectl create service loadbalancer postgresql-service --tcp=<port>:<target-port> --dry-run=client -o yaml > mypostgresql-service.yaml
 ```
 
 

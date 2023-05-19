@@ -496,18 +496,24 @@ kubectl apply -f pvc.yaml -f configmap.yaml -f statefulset.yaml
 
 # Stateless App YAML
 
+```
 apiVersion: apps/v1
 **kind: Deployment**
+```
 
 # Statefulset App YAML
 
+```
 apiVersion: apps/v1
 **kind: StatefulSet**
+```
 
 # Statefulset App YAML
 
+```
 apiVersion: apps/v1
 **kind: DaemonSet**
+```
 
 
 

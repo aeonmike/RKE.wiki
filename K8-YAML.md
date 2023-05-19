@@ -16,20 +16,6 @@ This will create mypod.yaml
 
 ## Create a Pod service YAML
 
-Generate YAML for a Pod Service that exposes a NodePort. This will only work if you have a running pod.
-
-```
-kubectl expose pod mypod \
-    --port=80 \
-    --name mypod-service \
-    --type=NodePort \
-    --dry-run=client -o yaml > mypod-service.yaml
-```
-
-This will create mypod-service.yaml
-
-## Create NodePort Service YAML
-
 Create a service type nodeport with port 30001 with service to pod TCP port mapping on port 80.
 
 ```
@@ -51,18 +37,6 @@ kubectl create deployment mydeployment \
     --dry-run=client -o yaml > mydeployment.yaml
 ```
 
-
-## Create Deployment Service YAML
-
-Create a NodePort service YAML for deployment mydeployment with service port 8080
-
-```
-kubectl expose deployment mydeployment \
-    --type=NodePort \
-    --port=8080 \
-    --name=mydeployment-service \
-    --dry-run=client -o yaml > mydeployment-service.yaml
-```
 
 ## Create Job YAML
 

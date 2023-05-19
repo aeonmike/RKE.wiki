@@ -37,6 +37,8 @@ nano dockerhub.sh
 ```
 #!/bin/bash
 
+#Step1
+
 for ns in $(kubectl get namespaces |grep -v NAME|awk '{print $1}')
 do
    kubectl create secret docker-registry mydockerhub\
@@ -45,8 +47,8 @@ do
 done
 
 
-Patch all the dynamic service accounts in all the namesapces with the secret you created in step 1
-
+#Patch all the dynamic service accounts in all the 
+#namespaces with the secret you created in step 1
 
 for ns in $(kubectl get namespaces|grep -v NAME|awk '{print $1}')
 do

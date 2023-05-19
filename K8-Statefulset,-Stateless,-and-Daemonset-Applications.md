@@ -258,6 +258,7 @@ kubectl delete pod/mysql-0
 
 ```
 kubectl get po -o wide
+```
 
 The expected output is
 
@@ -275,10 +276,19 @@ pod "mysql-0" deleted
 
 ```
 [mikec@devsecops-academe.com ~]$ kubectl get po -o wide
+```
+
+```
 NAME      READY   STATUS              RESTARTS       AGE    IP               NODE                   NOMINATED NODE   READINESS GATES
 mysql-0   0/1     ContainerCreating   0              2s     <none>           worker1.tektutor.org   <none>           <none>
 mysql-1   1/1     Running             1 (148m ago)   149m   192.168.72.129   worker2.tektutor.org   <none>           <none>
+```
+
+```
 [mikec@devsecops-academe.com ~]$ kubectl get po -o wide
+```
+
+```
 NAME      READY   STATUS    RESTARTS       AGE    IP                NODE                   NOMINATED NODE   READINESS GATES
 mysql-0   1/1     Running   0              10s    192.168.145.214   worker1.tektutor.org   <none>           <none>
 mysql-1   1/1     Running   1 (148m ago)   149m   192.168.72.129    worker2.tektutor.org   <none>           <none>
@@ -314,7 +324,6 @@ spec:
         image: my-app-image:latest  # Replace with your container image
         ports:
         - containerPort: 80  # Port your application listens on
-
 ```
 
 `This example creates a Deployment resource that manages three replicas of a stateless application. Each replica is created from the same container image (my-app-image:latest) and exposes port 80.`
@@ -368,9 +377,10 @@ Kubernetes will create the necessary resources, and the specified application co
 
 Make sure to replace my-app-image:latest with the actual image name and version of your application. You can also modify other parameters according to your specific requirements, such as resource limits, environment variables, or additional container specifications.
 
+
 ---------------------------------------
 
-# EXERCISE 1B - PostgreSQL Stateful App Deployment
+# EXERCISE 1A - PostgreSQL Stateful App Deployment
 
 To deploy a stateful PostgreSQL application in Kubernetes using Longhorn PVC, you can follow these steps:
 

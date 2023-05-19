@@ -14,9 +14,9 @@ sample
 
 ```
 kubectl create secret docker-registry mydockerhub \
---docker-server=docker.io \
+--docker-server=https://index.docker.io/v1/ \
 --docker-username=mikejc30 \
---docker-password=YourStrongPassword \
+--docker-password='YourStrongPassword' \
 --docker-email=mike.cabalin@gmail.com
 ```
 

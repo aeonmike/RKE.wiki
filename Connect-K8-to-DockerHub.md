@@ -26,6 +26,41 @@ same CLI
 ```
 kubectl create secret docker-registry regcred --docker-server=<your-registry-server> --docker-username=<your-name> --docker-password=<your-pword> --docker-email=<your-email>
 ```
+--------------
+
+#Using Bash Script
+
+```
+nano dockerhub.sh
+```
+
+```
+#!/bin/bash
+
+for ns in $(kubectl get namespaces |grep -v NAME|awk '{print $1}')
+do
+   kubectl create secret docker-registry mydockerhub\
+       --docker-username=mikejc30 \
+       --docker-password='MyDockerHubPassword' -n $ns
+done
+
+
+Patch all the dynamic service accounts in all the namesapces with the secret you created in step 1
+
+
+for ns in $(kubectl get namespaces|grep -v NAME|awk '{print $1}')
+do
+        for sa in $(kubectl -n $ns get sa|grep -v SECRETS|awk '{print $1}')
+        do
+           kubectl patch serviceaccount $sa -p '{"imagePullSecrets": [{"name": "mydockerhub"}]}' -n $ns
+           if [ $? -eq 0 ]; then
+                echo $ns $sa patched
+           else
+                echo Error patching $ns $sa
+           fi
+        done
+done
+```
 
 **Replace <SECRET_NAME>, <DOCKERHUB_USERNAME>, <DOCKERHUB_PASSWORD>, and <DOCKERHUB_EMAIL> with your own values.**
 

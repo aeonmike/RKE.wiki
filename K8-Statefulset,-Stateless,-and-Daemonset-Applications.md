@@ -367,3 +367,115 @@ kubectl apply -f daemonset-app-deployment.yaml
 Kubernetes will create the necessary resources, and the specified application container will be deployed as a DaemonSet, running on each node of the cluster.
 
 Make sure to replace my-app-image:latest with the actual image name and version of your application. You can also modify other parameters according to your specific requirements, such as resource limits, environment variables, or additional container specifications.
+
+---------------------------------------
+
+# EXERCISE 1B - PostgreSQL Stateful App Deployment
+
+To deploy a stateful PostgreSQL application in Kubernetes using Longhorn PVC, you can follow these steps:
+
+Create a PersistentVolumeClaim (PVC) YAML file (e.g., pvc.yaml) to define the storage requirements for your PostgreSQL database. Here's an example:
+
+
+```
+nano pvc.yaml
+```
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: longhorn
+```
+
+This YAML file requests a 10GB storage volume from Longhorn by setting the storageClassName to "longhorn".
+
+Create a ConfigMap YAML file (e.g., configmap.yaml) to provide the PostgreSQL configuration. Here's an example:
+
+```
+nano configmap.yaml
+```
+
+```
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+data:
+  POSTGRES_DB: mydatabase
+  POSTGRES_USER: myuser
+  POSTGRES_PASSWORD: mypassword
+```
+
+This ConfigMap specifies the database name, username, and password for your PostgreSQL deployment. You can customize these values according to your requirements.
+
+Create a StatefulSet YAML file (e.g., statefulset.yaml) to define the stateful PostgreSQL application deployment. Here's an example:
+
+```
+nano statefulset.yaml
+```
+
+```
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres-statefulset
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:latest
+          envFrom:
+            - configMapRef:
+                name: postgres-config
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - name: postgres-storage
+              mountPath: /var/lib/postgresql/data
+  volumeClaimTemplates:
+    - metadata:
+        name: postgres-storage
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 10Gi
+        storageClassName: longhorn
+```
+
+* In this example, we define a StatefulSet with the name "postgres-statefulset" and a single replica. 
+* The StatefulSet template specifies a PostgreSQL container that uses the postgres:latest image. 
+* The environment variables are set from the postgres-config ConfigMap, which provides the database configuration. 
+* The container port is set to 5432, the default PostgreSQL port. 
+* The volumeClaimTemplates section defines the PVC template for the PostgreSQL data storage.
+
+Save the changes to the YAML files.
+
+## Apply the PVC, ConfigMap, and StatefulSet configurations by running the following command:
+
+```
+kubectl apply -f pvc.yaml -f configmap.yaml -f statefulset.yaml
+```
+
+* Kubernetes will create the PVC using Longhorn and deploy the StatefulSet with a PostgreSQL container. 
+* The PostgreSQL container will use the PVC for data storage, ensuring persistence.
+
+**Your stateful PostgreSQL application will now be deployed with Longhorn PVCs, providing persistent storage for the database.**

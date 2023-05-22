@@ -9,6 +9,7 @@ Copy and paste to new Install OS
 {
 echo 'Disabled SELINUX'
 sleep 2s
+yum install nano wget -y
 sed -re 's/^SELINUX=enforcing/SELINUX=disabled/' -i /etc/selinux/config
 sysctl --system
 systemctl stop firewalld
@@ -20,13 +21,13 @@ systemctl disable firewalld
 
 ```
 {
-sudo dnf -y install java-11-openjdk
-java -version
-sudo dnf -y install wget
-sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
-sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
-sudo dnf repolist
-sudo dnf install jenkins
+sudo wget -O /etc/yum.repos.d/jenkins.repo \
+    https://pkg.jenkins.io/redhat/jenkins.repo
+sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io-2023.key
+sudo yum upgrade
+# Add required dependencies for the jenkins package
+sudo yum install java-11-openjdk -y
+sudo yum install jenkins -y
 }
 ```
 
@@ -38,11 +39,14 @@ systemctl status jenkins
 }
 ```
 
+## Get the Jenkins initial password generated from install
 
+```
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+```
 
 
-# NGINX Reverse Proxy for Jenkins - CentOS / RHEL / ROCKYLINUX
+## NGINX Reverse Proxy for Jenkins - CentOS / RHEL / ROCKYLINUX
 
 {
 sudo yum -y install nginx nano

@@ -48,12 +48,13 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 
 ## NGINX Reverse Proxy for Jenkins - CentOS / RHEL / ROCKYLINUX
 
+```
 {
 sudo yum -y install nginx nano
 sudo dnf -y install epel-release
 sudo yum -y install certbot python3-certbot-nginx
 }
-
+```
 
 ## Copy and Paste Config
 

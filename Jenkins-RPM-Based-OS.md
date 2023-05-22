@@ -62,6 +62,8 @@ sudo yum -y install certbot python3-certbot-nginx
 sudo nano /etc/nginx/conf.d/jenkins.conf
 ```
 
+PASTE value into the file jenkins.conf
+
 ```
 ################################################
 # Jenkins Nginx Proxy configuration
@@ -88,6 +90,8 @@ server {
 }
 ```
 
+CTRL X + Y to Save
+
 ```
 {
 sudo nginx -t
@@ -100,7 +104,7 @@ sudo systemctl restart nginx
 
 ## Install FREE SSL - Letsencrypt
 
-Input necessary input
+Input necessary information
 
 export DOMAIN="yourjenkinsdomain.example.com"
 export ALERTS_EMAIL="youremail@example.com"

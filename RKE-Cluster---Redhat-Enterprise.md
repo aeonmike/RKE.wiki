@@ -51,7 +51,7 @@ If you want to try this in a virtualized environment on your workstation
 * Bring up all the virtual machines
 
 
-# Redhat Entrprise 8.4 ISO Link
+# Redhat Entrprise 7.9 ISO Link
 
 To be able to download Redhat Enterprise ISO, you need to have a developer account registered.
 

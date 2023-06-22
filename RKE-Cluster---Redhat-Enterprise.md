@@ -151,39 +151,25 @@ sysctl --system
 
 **Install docker engine**
 
-```
-{
-apt install -y apt-transport-https ca-certificates curl gnupg-agent software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
-add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-apt-cache policy docker-ce 
-apt update && apt install -y docker-ce=5:20.10.0~3-0~ubuntu-focal docker-ce-cli=5:20.10.0~3-0~ubuntu-focal docker-ce-rootless-extras=5:20.10.0~3-0~ubuntu-focal containerd.io 
-}
-```
-
-# Enable Kubernetes storage dependency (Longhorn)
-
-{
-sudo apt install nfs-common -y
-sudo systemctl enable iscsid
-}
-
-
-# Install RKE on the cluster manager host
 
 ```
 {
-curl -s https://api.github.com/repos/rancher/rke/releases/latest | grep download_url | grep amd64 | cut -d '"' -f 4 | wget -qi -
-chmod +x rke_linux-amd64
-sudo mv rke_linux-amd64 /usr/local/bin/rke
-rke --version
+dnf repolist
+dnf remove docker docker-common docker-selinux docker-engine -y
+dnf -y install device-mapper-persistent-data lvm2 -y
+dnf install docker-ce docker-ce-cli containerd.io docker-compose-plugin -y
+systemctl enable docker --now
+docker version
+dnf install wget -y
+mkdir /cluster
+wget https://releases.rancher.com/install-docker/20.10.sh
 }
 ```
+
 
 Bring up Kubernetes cluster
 
 # Create cluster.yml configuration below
-
 
 
 ```nano cluster.yml```
@@ -217,81 +203,6 @@ nodes:
     hostname_override: worker2
 
 ```
-
-`Detailed YML`
-
-```
-# Cluster Nodes
-#v1 - Aeonmike
-nodes:
-  - address: 172.16.16.172
-    user: root
-    role: 
-      - controlplane
-      - etcd
-      - worker
-    docker_socket: /var/run/docker.sock
-  - address: 172.16.16.174
-    user: root
-    role:
-      - controlplane
-      - etcd
-      - worker
-    docker_socket: /var/run/docker.sock
-  - address: 172.16.16.175
-    user: root
-    role:
-      - controlplane
-      - etcd
-      - worker
-    docker_socket: /var/run/docker.sock
-
-# Name of the K8s Cluster
-cluster_name: devops-cluster
-
-services:
-  kube-api:
-    # IP range for any services created on Kubernetes
-    # This must match the service_cluster_ip_range in kube-controller
-    service_cluster_ip_range: 172.16.0.0/16
-    # Expose a different port range for NodePort services
-    service_node_port_range: 30000-32767    
-    pod_security_policy: false
-
-  kube-controller:
-    # CIDR pool used to assign IP addresses to pods in the cluster
-    cluster_cidr: 172.15.0.0/16
-    # IP range for any services created on Kubernetes
-    # This must match the service_cluster_ip_range in kube-api
-    service_cluster_ip_range: 172.16.0.0/16
-  
-  kubelet:
-    # Base domain for the cluster
-    cluster_domain: devsecops-academe.com
-    # IP address for the DNS service endpoint
-    cluster_dns_server: 172.16.0.10
-    # Fail if swap is on
-    fail_swap_on: false
-
-network:
-  plugin: calico
-
-# Specify DNS provider (coredns or kube-dns)
-dns:
-  provider: coredns
-
-# Kubernetes Authorization mode
-# Enable RBAC
-authorization:
-  mode: rbac
-
-# Specify monitoring provider (metrics-server)
-monitoring:
-  provider: metrics-server 
-```
-------
-
-
 
 # Bring up the cluster configuration
 

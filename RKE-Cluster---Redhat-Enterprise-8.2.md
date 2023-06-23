@@ -1,4 +1,4 @@
-Set up a Highly Available Kubernetes Cluster using Rancher RKE - Redhat Enterprise 8.4
+Set up a Highly Available Kubernetes Cluster using Rancher RKE - Redhat Enterprise 8.2
 
 Follow this documentation to set up a highly available Kubernetes cluster on Ubuntu 20.04 LTS machines using Rancher's RKE.
 
@@ -187,8 +187,16 @@ docker version
 dnf install wget -y
 mkdir /cluster
 wget https://releases.rancher.com/install-docker/20.10.sh
+cd /cluster
+chmod +x 20.10.sh
+./20.10.sh
 }
 ```
+
+# Minimum Node is 3
+
+VM - Clone to 2 more
+Physical - Setup 2 physical server with same procedure
 
 
 Bring up Kubernetes cluster

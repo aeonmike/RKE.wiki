@@ -97,11 +97,20 @@ COPY and PASTE
 
 ```
 {
-curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
-echo "deb https://apt.kubernetes.io/ kubernetes-xenial main" >> ~/kubernetes.list	
-sudo mv ~/kubernetes.list /etc/apt/sources.list.d
-sudo apt update
-sudo apt-get install -y kubectl=1.21.14-00 
+cat >>/etc/yum.repos.d/kubernetes.repo <<EOF 
+[kubernetes] 
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+exclude=kubelet kubeadm kubectl
+EOF
+dnf repolist 
+sudo dnf install -y kubelet-1.26.1 -y
+sudo systemctl enable kubelet
+sudo systemctl start kubelet
 }
 ```
 
@@ -119,8 +128,6 @@ ssh-keygen -t rsa -b 2048
 **Copy SSH Keys to all the kubernetes nodes**
 
 The root password is VM pass you set
-
-`Note: password is **Devsecops#2023** if you run the ubuntu20_rkesetup.sh`
 
 ```
 ssh-copy-id root@master
@@ -141,9 +148,23 @@ swapoff -a; sed -i '/swap/d' /etc/fstab
 
 ```
 {
+cat >>/etc/modules-load.d/k8s.conf<<EOF
+overlay
+br_netfilter
+EOF
+sudo modprobe overlay
+sudo modprobe br_netfilter
+}
+```
+
+
+
+```
+{
 cat >>/etc/sysctl.d/kubernetes.conf<<EOF
+net.bridge.bridge-nf-call-iptables  = 1
+net.ipv4.ip_forward                 = 1
 net.bridge.bridge-nf-call-ip6tables = 1
-net.bridge.bridge-nf-call-iptables = 1
 EOF
 sysctl --system
 }

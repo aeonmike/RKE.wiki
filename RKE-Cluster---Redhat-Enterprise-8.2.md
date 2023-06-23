@@ -217,8 +217,10 @@ chmod +x 20.10.sh
 
 # Minimum Node is 3
 
-VM - Clone to 2 more
-Physical - Setup 2 physical server with same procedure
+`VM - Clone Source VM instance to 2 and rename host file and change IP`
+
+
+`Physical - Setup 2 physical server with same procedure`
 
 
 Bring up Kubernetes cluster

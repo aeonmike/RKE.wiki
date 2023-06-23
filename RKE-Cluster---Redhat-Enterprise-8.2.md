@@ -122,6 +122,13 @@ repo_gpgcheck=1
 gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
 exclude=kubelet kubeadm kubectl
 EOF
+}
+```
+
+# Refresh Repo and install kubectl packages
+
+```
+{
 dnf repolist 
 sudo dnf install -y kubelet-1.26.1 -y
 sudo systemctl enable kubelet

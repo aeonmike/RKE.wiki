@@ -59,6 +59,21 @@ To be able to download Redhat Enterprise ISO, you need to have a developer accou
 
 ![](https://github.com/aeonmike/RKE/blob/b69d40d8588c9ba5cfdf050a94e86936dfb80e8d/TABLE_RHEL_84.png)
 
+**Install Rhel 8.2**
+- User Default Disk - Using LVM (Logical Volume Manager)
+
+# After installation, run OS pre-requisite
+
+```
+{
+sudo swapoff -a
+systemctl disable firewalld
+sudo sed -i 's/enforcing/disabled/g' /etc/selinux/config
+reboot
+}
+```
+
+# After reboot Run all the procedure below
 
 Download RKE Binary
 

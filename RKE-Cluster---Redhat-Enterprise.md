@@ -11,9 +11,9 @@ PFsenese FW	        pf.devsecops-academe.com         172.16.16.1	FreeBSD	       
 docker	                docker.devsecops-academe.com	 172.16.16.101	Ubuntu 20.04	80GB    2G	2
 Jenkins	                jenkins.devsecops-academe.com	 172.16.16.102	Ubuntu 20.04	80GB    2G	2
 clustermgmt             clustermgr.devsecops-academe.com 172.16.16.108	Ubuntu 20.04	40GB    2G	2
-Master, etcd, worker	node1.devsecops-academe.com      172.16.16.102	Ubuntu 20.04	80GB    8G	2
-Master, etcd, worker	node2.devsecops-academe.com      172.16.16.103	Ubuntu 20.04	80GB    8G	2
-Master, etcd, worker	node3.devsecops-academe.com      172.16.16.104	Ubuntu 20.04	80GB    8G	2
+Master, etcd, worker	node1.devsecops-academe.com      172.16.16.230	RHEL 8	        80GB    8G	2
+Master, etcd, worker	node2.devsecops-academe.com      172.16.16.231	RHEL 8	        80GB    8G	2
+Master, etcd, worker	node3.devsecops-academe.com      172.16.16.232	RHEL 8	        80GB    8G	2
 
 </pre>
 

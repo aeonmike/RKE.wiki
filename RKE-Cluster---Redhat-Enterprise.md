@@ -57,8 +57,8 @@ To be able to download Redhat Enterprise ISO, you need to have a developer accou
 
 https://developers.redhat.com/content-gateway/file/rhel-server-7.9-x86_64-boot.iso
 
+![](https://github.com/aeonmike/RKE/blob/b69d40d8588c9ba5cfdf050a94e86936dfb80e8d/TABLE_RHEL_84.png)
 
-![Stable Version](https://github.com/aeonmike/RKE/blob/f08400940074e5e792b46b62a1688479d19daae6/Stable_Versions.png)
 
 Download RKE Binary
 
@@ -68,7 +68,7 @@ Download the latest release from the Github releases page
 
 ```
 {
-wget https://github.com/rancher/rke/releases/download/v1.3.3/rke_linux-amd64
+wget https://github.com/rancher/rke/releases/download/v1.2.8/rke_linux-amd64
 chmod +x rke_linux-amd64
 sudo mv rke_linux-amd64 /usr/local/bin/rke
 which rke
@@ -85,9 +85,9 @@ COPY and PASTE
 ```
 127.0.0.1       localhost.localdomain            localhost
 172.16.16.108   clustermgr.devsecops-academe.com clustermgr
-172.16.16.172   master.devsecops-academe.com     master
-172.16.16.174   worker1.devsecops-academe.com    worker1
-172.16.16.175   worker2.devsecops-academe.com    worker2
+172.16.16.230   master.devsecops-academe.com     master
+172.16.16.231   worker1.devsecops-academe.com    worker1
+172.16.16.232   worker2.devsecops-academe.com    worker2
 ```
 
 # Install kubectl 

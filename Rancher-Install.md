@@ -64,3 +64,14 @@ kubectl -n cattle-system rollout status deploy/rancher
 
 Waiting for deployment "rancher" rollout to finish: 0 of 3 updated replicas are available...
 deployment "rancher" successfully rolled out
+
+# Edit the Rancher Service to configure External IP address from Metal LB
+
+```
+kubectl edit svc rancher -n cattle-system
+```
+
+It will open the rancher service config YML, using VIM.
+
+Edit the Config "ClusterIP" to "LoadBalancer"
+

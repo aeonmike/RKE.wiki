@@ -178,7 +178,7 @@ Bring up Kubernetes cluster
 
 
 
-```nano cluster.yaml```
+```nano cluster.yml```
 
 copy and paste
 
@@ -191,7 +191,7 @@ nodes:
       - controlplane
       - etcd
       - worker
-    hostname_override: master
+    hostname_override: worker1
   # Worker nodes
   - address: 172.16.16.174
     user: root
@@ -199,14 +199,14 @@ nodes:
       - controlplane
       - etcd
       - worker
-    hostname_override: worker1
+    hostname_override: worker2
   - address: 172.16.16.175
     user: root
     role:
       - controlplane
       - etcd
       - worker
-    hostname_override: worker2
+    hostname_override: worker3
 
 ```
 

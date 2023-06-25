@@ -9,5 +9,7 @@ docker container stop $(docker container ls -aq)
 docker container rm $(docker container ls -aq)
 docker rmi $(docker images -aq)
 docker volume prune
+rm -f /etc/kubernetes/
+reboot
 }
 ```

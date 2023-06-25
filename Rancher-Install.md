@@ -49,16 +49,13 @@ cert-manager-cainjector-577f6d9fd7-tr77l   1/1     Running   0          2m
 cert-manager-webhook-787858fcdb-nlzsq      1/1     Running 
 ```
 
-# Install Rancher Latest
+# Install Rancher Latest - Self Signed Cert Only
 
 ```
 helm install rancher rancher-latest/rancher \
   --namespace cattle-system \
-  --set hostname=rancher.my.org \
+  --set hostname=rancher.devsecops-academe.com \
   --set bootstrapPassword=admin \
-  --set ingress.tls.source=letsEncrypt \
-  --set letsEncrypt.email=me@example.org \
-  --set letsEncrypt.ingress.class=nginx
 ```
 
 ```

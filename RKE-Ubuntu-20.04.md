@@ -33,10 +33,19 @@ _Each pod is typically deployed with 2 CPU and 4GB RAM which when multiplied by 
 ![Production Server](https://github.com/aeonmike/RKE/blob/1f87e3af000106fe87ffb83f696022ae7efd4d81/k8_cluster_physical2.jpg)
 
 
-* Password for the root account on all these virtual machines is Devsecops#2023 generated from our "rkesetup.sh"
+## Note: If you run the "ubuntu20_rkesetup.sh" this whole process is done, you just need to clone the Virtual Node
+
+### Physical Server - Perform the procedure on all Node
+
+
+----------------------------------------------------------------
+
+## Physical Server
+
+* Password for the root account on all these virtual machines is Devsecops#2023 generated from our "ubuntu20_rkesetup.sh" script
 * Perform all the commands as root user unless otherwise specified
 
-Pre-requisites
+# Pre-requisites
 
 If you want to try this in a virtualized environment on your workstation
 
@@ -52,6 +61,15 @@ If you want to try this in a virtualized environment on your workstation
 
 
 ![Stable Version](https://github.com/aeonmike/RKE/blob/f08400940074e5e792b46b62a1688479d19daae6/Stable_Versions.png)
+
+
+***
+
+### PHYSICAL OR VIRTUAL PROCESS IF NOT CLONE
+
+
+### STEP 1 - RKE CLI DOWNLOAD AND INSTALL
+
 
 Download RKE Binary
 
@@ -69,13 +87,16 @@ rke --version
 }
 ```
 
-# Set hostname on all master and worker nodes
 
-`nano /etc/hosts`
+### STEP 2 - HOST CONFIG
 
-COPY and PASTE
+*Modify IP and hostname according to your own INFRA*
 
 ```
+{
+rm /etc/hosts
+touch  /etc/hosts
+cat >>/etc/hosts<<EOF 
 127.0.0.1       localhost.localdomain            localhost
 172.16.16.170   gitlab.devsecops-academe.com     gitlab
 172.16.16.171   jenkins.devsecops-academe.com    jenkins
@@ -84,15 +105,13 @@ COPY and PASTE
 172.16.16.174   worker2.devsecops-academe.com    worker2
 172.16.16.175   worker3.devsecops-academe.com    worker3
 172.16.16.176   clustermgr.devsecops-academe.com clustermgr
+EOF
+}
 ```
 
-## Note: If you run the "ubuntu20_rkesetup.sh" this whole process is done, you just need to clone the Virtual Node
-## Physical Server - Perform the procedure on all Node
 
 
-----------------------------------------------------------------
-
-## Physical Server
+### STEP 3 - KUBECTL INSTALL
 
 # Install kubectl 
 
@@ -107,11 +126,15 @@ sudo apt-get install -y kubectl=1.21.14-00
 ```
 
 
+### STEP 4 - SSH PASSWORD--LESS SETUP
+
 # Set up password less SSH Logins on all nodes
 
 We will be using SSH Keys to login to root account on all the kubernetes nodes. I am not going to set a passphrase for this ssh keypair.
 
 **Create an ssh keypair on the RANCHER UI host machine**
+
+**RUN in ClusterManager**
 
 ```
 ssh-keygen -t rsa -b 2048
@@ -124,10 +147,14 @@ The root password is VM pass you set
 `Note: password is **Devsecops#2023** if you run the ubuntu20_rkesetup.sh`
 
 ```
-ssh-copy-id root@master
 ssh-copy-id root@worker1
 ssh-copy-id root@worker2
+ssh-copy-id root@worker3
 ```
+
+
+
+### STEP 5 - OS SYSCTL, FIREWALL, & SWAP SETTINGS
 
 # Prepare the kubernetes nodes (node1, node2, node3)
 
@@ -151,6 +178,7 @@ sysctl --system
 ```
 
 
+### STEP 6 - DOCKER INSTALL
 
 
 **Install docker engine**
@@ -165,6 +193,10 @@ apt update && apt install -y docker-ce=5:20.10.0~3-0~ubuntu-focal docker-ce-cli=
 }
 ```
 
+
+
+### STEP 7 - KUBERNETES STORAGE PLUGINS INSTALL
+
 # Enable Kubernetes storage dependency (Longhorn)
 
 ```
@@ -174,29 +206,17 @@ sudo systemctl enable iscsid
 }
 ```
 
-
-# Install RKE on the cluster manager host
-
-```
-{
-curl -s https://api.github.com/repos/rancher/rke/releases/latest | grep download_url | grep amd64 | cut -d '"' -f 4 | wget -qi -
-chmod +x rke_linux-amd64
-sudo mv rke_linux-amd64 /usr/local/bin/rke
-rke --version
-}
-```
+### STEP 8 - KUBERNETES CLUSTER CONFIGURATION
 
 Bring up Kubernetes cluster
 
 # Create cluster.yml configuration below
 
-
-
-```nano cluster.yml```
-
-copy and paste
+-copy and paste-
 
 ```
+cat >>cluster.yml<<EOF 
+
 nodes:
   # Controlplane & Etcd nodes
   - address: 172.16.16.173
@@ -221,25 +241,25 @@ nodes:
       - etcd
       - worker
     hostname_override: worker3
-
+EOF
 ```
-
-
-
 
 # Bring up the cluster configuration
 
-rke up --config ./cluster.yaml
+```
+rke up --config cluster.yml
+``` 
+OR
 
-
-#Provision the cluster
-
+``` 
 rke up
+``` 
 
 
-Once this command completed provisioning the cluster, you will have cluster state file (cluster.rkestate) and kube config file (kube_config_cluster.yml) in the current directory.
+**Once this command completed provisioning the cluster, you will have cluster state file (cluster.rkestate) and kube config file (kube_config_cluster.yml) in the current directory.**
 
-Downloading kube config to your local machine On your host machine
+
+_Downloading kube config to your local machine On your host machine_
 
 ```
 mkdir ~/.kube
@@ -260,85 +280,4 @@ Health check
 ```
 kubectl get --raw='/readyz?verbose'
 ```
-
------
-
-# Adding and Removing Nodes
-
-
-RKE supports adding/removing [nodes](https://rke.docs.rancher.com/config-options/nodes) for worker and controlplane hosts.
-
-In order to add additional nodes, you update the original cluster.yml file with any additional nodes and specify their role in the Kubernetes cluster.
-
-In order to remove nodes, remove the node information from the nodes list in the original cluster.yml.
-
-After you've made changes to add/remove nodes, run rke up with the updated cluster.yml.
-
-# Adding/Removing Worker Nodes
-
-You can add/remove only worker nodes, by 
-
-```
-running rke up --update-only
-```
-
-This will ignore everything else in the cluster.yml except for any worker nodes.
-
-----
-
-# Adding Worker Nodes
-
-To add worker nodes to an RKE cluster, you can follow these general steps:
-
-Ensure that your RKE cluster is up and running.
-
-Obtain the RKE configuration file that was used to create the cluster. This file contains the necessary information for RKE to manage the cluster.
-
-Edit the RKE configuration file to add the new worker node information. Specifically, you will need to add a new "node" section with the appropriate IP address and SSH key information for the new worker node.
-
-Copy the updated configuration file to the machine that you will use to add the new worker node.
-
-```
-Install Docker on the new worker node, if it is not already installed.
-```
-
-Run the RKE command on the machine you copied the updated configuration file to. The command should be in the following format:
-
-```
-rke up --config <path-to-config-file>
-```
-
-This will read the updated configuration file and add the new worker node to the cluster.
-
-Wait for the new worker node to be added and for the cluster to finish updating.
-
------
-
-# Removing a Worker node
-
-To remove a worker node from an RKE cluster, you can follow these general steps:
-
-Ensure that your RKE cluster is up and running.
-
-Identify the name or IP address of the worker node that you want to remove from the cluster.
-
-SSH into any of the control plane nodes in the cluster.
-
-Run the following command to remove the worker node from the cluster:
-
-```
-rke remove --config <path-to-config-file> <node-name>
-```
-
-Replace <path-to-config-file> with the path to your RKE configuration file, and <node-name> with the name or IP address of the worker node that you want to remove.
-
-Wait for RKE to remove the worker node from the cluster. This may take some time depending on the size of your cluster and the amount of data stored on the node.
-
-Verify that the node has been successfully removed from the cluster by running the following command on any of the remaining control plane nodes:
-
-```
-kubectl get nodes
-```
-
-The removed node should no longer be listed.
 

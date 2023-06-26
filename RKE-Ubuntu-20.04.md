@@ -40,7 +40,7 @@ _Each pod is typically deployed with 2 CPU and 4GB RAM which when multiplied by 
 
 ----------------------------------------------------------------
 
-## Physical Server
+# Physical Server
 
 * Password for the root account on all these virtual machines is Devsecops#2023 generated from our "ubuntu20_rkesetup.sh" script
 * Perform all the commands as root user unless otherwise specified
@@ -65,13 +65,13 @@ If you want to try this in a virtualized environment on your workstation
 
 ***
 
-### PHYSICAL OR VIRTUAL PROCESS IF NOT CLONE
+# PHYSICAL OR VIRTUAL PROCESS IF NOT CLONE
 
 
-### STEP 1 - RKE CLI DOWNLOAD AND INSTALL
+# STEP 1 - RKE CLI DOWNLOAD AND INSTALL
 
 
-Download RKE Binary
+## Download RKE Binary
 
 Download the latest release from the Github releases page
 
@@ -88,7 +88,7 @@ rke --version
 ```
 
 
-### STEP 2 - HOST CONFIG
+# STEP 2 - HOST CONFIG
 
 *Modify IP and hostname according to your own INFRA*
 
@@ -111,9 +111,9 @@ EOF
 
 
 
-### STEP 3 - KUBECTL INSTALL
+# STEP 3 - KUBECTL INSTALL
 
-# Install kubectl 
+## Install kubectl 
 
 ```
 {
@@ -126,9 +126,9 @@ sudo apt-get install -y kubectl=1.21.14-00
 ```
 
 
-### STEP 4 - SSH PASSWORD--LESS SETUP
+# STEP 4 - SSH PASSWORD--LESS SETUP
 
-# Set up password less SSH Logins on all nodes
+## Set up password less SSH Logins on all nodes
 
 We will be using SSH Keys to login to root account on all the kubernetes nodes. I am not going to set a passphrase for this ssh keypair.
 
@@ -154,9 +154,9 @@ ssh-copy-id root@worker3
 
 
 
-### STEP 5 - OS SYSCTL, FIREWALL, & SWAP SETTINGS
+# STEP 5 - OS SYSCTL, FIREWALL, & SWAP SETTINGS
 
-# Prepare the kubernetes nodes (node1, node2, node3)
+## Prepare the kubernetes nodes (node1, node2, node3)
 
 **Disable Firewall and Swap**
 
@@ -178,10 +178,10 @@ sysctl --system
 ```
 
 
-### STEP 6 - DOCKER INSTALL
+# STEP 6 - DOCKER INSTALL
 
 
-**Install docker engine**
+## **Install docker engine**
 
 ```
 {
@@ -195,9 +195,9 @@ apt update && apt install -y docker-ce=5:20.10.0~3-0~ubuntu-focal docker-ce-cli=
 
 
 
-### STEP 7 - KUBERNETES STORAGE PLUGINS INSTALL
+# STEP 7 - KUBERNETES STORAGE PLUGINS INSTALL
 
-# Enable Kubernetes storage dependency (Longhorn)
+## Enable Kubernetes storage dependency (Longhorn)
 
 ```
 {
@@ -206,11 +206,9 @@ sudo systemctl enable iscsid
 }
 ```
 
-### STEP 8 - KUBERNETES CLUSTER CONFIGURATION
+# STEP 8 - KUBERNETES CLUSTER CONFIGURATION
 
-Bring up Kubernetes cluster
-
-# Create cluster.yml configuration below
+## Bring up Kubernetes cluster - Create cluster.yml configuration below
 
 -copy and paste-
 
@@ -244,7 +242,7 @@ nodes:
 EOF
 ```
 
-# Bring up the cluster configuration
+# STEP 9 - Bring up the cluster configuration
 
 ```
 rke up --config cluster.yml
@@ -256,17 +254,17 @@ rke up
 ``` 
 
 
+
+# STEP 10  - KUBECTL SETUP FOR KUBERNETES CLUSTER MANAGEMENT
+
 **Once this command completed provisioning the cluster, you will have cluster state file (cluster.rkestate) and kube config file (kube_config_cluster.yml) in the current directory.**
-
-
-_Downloading kube config to your local machine On your host machine_
 
 ```
 mkdir ~/.kube
 cp kube_config_cluster.yml ~/.kube/config
 ```
 
-Verifying the cluster
+## Verifying the cluster
 
 ```
 kubectl cluster-info
@@ -275,7 +273,7 @@ kubectl get cs
 
 ```
 
-Health check
+## Health check
 
 ```
 kubectl get --raw='/readyz?verbose'

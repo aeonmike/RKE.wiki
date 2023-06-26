@@ -17,6 +17,8 @@ clustermgmt             clustermgr.devsecops-academe.com   172.16.16.108	Ubuntu 
 
 </pre>
 
+![DevOps Process Flow](https://github.com/aeonmike/RKE/blob/324bdf54acfefad6d2c1e7232a63568a533828cb/VIRTUAL_LAB_v2.png)
+
 # Production Cluster
 
 ## Minimum Nodes

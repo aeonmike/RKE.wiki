@@ -77,11 +77,22 @@ COPY and PASTE
 
 ```
 127.0.0.1       localhost.localdomain            localhost
-172.16.16.108   clustermgr.devsecops-academe.com clustermgr
-172.16.16.172   master.devsecops-academe.com     master
-172.16.16.174   worker1.devsecops-academe.com    worker1
-172.16.16.175   worker2.devsecops-academe.com    worker2
+172.16.16.170   gitlab.devsecops-academe.com     gitlab
+172.16.16.171   jenkins.devsecops-academe.com    jenkins
+172.16.16.172   registry.devsecops-academe.com   registry
+172.16.16.173   worker1.devsecops-academe.com    worker1
+172.16.16.174   worker2.devsecops-academe.com    worker2
+172.16.16.175   worker3.devsecops-academe.com    worker3
+172.16.16.176   clustermgr.devsecops-academe.com clustermgr
 ```
+
+## Note: If you run the "ubuntu20_rkesetup.sh" this whole process is done, you just need to clone the Virtual Node
+## Physical Server - Perform the procedure on all Node
+
+
+----------------------------------------------------------------
+
+## Physical Server
 
 # Install kubectl 
 
@@ -156,10 +167,12 @@ apt update && apt install -y docker-ce=5:20.10.0~3-0~ubuntu-focal docker-ce-cli=
 
 # Enable Kubernetes storage dependency (Longhorn)
 
+```
 {
 sudo apt install nfs-common -y
 sudo systemctl enable iscsid
 }
+```
 
 
 # Install RKE on the cluster manager host

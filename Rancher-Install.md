@@ -77,7 +77,23 @@ Edit the Config "ClusterIP" to "LoadBalancer"
 **Using /opt/storage as persistent volume**
 
 ```
-docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged -v /opt/storage:/var/lib/rancher rancher/rancher:latest
+docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged \
+-v /opt/storage:/var/lib/rancher rancher/rancher:latest 
+```
+```
+root@clustermgmt:~# docker ps -a
+```
+```
+CONTAINER ID        IMAGE                    COMMAND             CREATED              STATUS              PORTS                                      NAMES
+cd284c432bd2        rancher/rancher:latest   "entrypoint.sh"     About a minute ago   Up 7 seconds        0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp   optimistic_gould
 ```
 
+# Check bootstrap password
+```
+root@clustermgmt:~# docker logs cd284c432bd2 2>&1 |grep "Bootstrap Password:"
+```
+
+```
+2024/01/30 09:36:34 [INFO] Bootstrap Password: **gld6j7mhph5pdgqz2hqfwdlmf42mw9kznvbw48wwc2pqxpz9rkxct8**
+```
 

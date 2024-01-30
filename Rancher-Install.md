@@ -30,10 +30,7 @@ helm repo update
 # Install the cert-manager Helm chart
 
 ```
-helm install cert-manager jetstack/cert-manager \
-  --namespace cert-manager \
-  --create-namespace \
-  --version v1.11.0
+helm install cert-manager jetstack/cert-manager --namespace cert-manager --create-namespace --version v1.11.0
 ```
 
 # Once you’ve installed cert-manager, you can verify it is deployed correctly by checking the cert-manager namespace for running pods:
@@ -52,10 +49,7 @@ cert-manager-webhook-787858fcdb-nlzsq      1/1     Running
 # Install Rancher Latest - Self Signed Cert Only
 
 ```
-helm install rancher rancher-latest/rancher \
-  --namespace cattle-system \
-  --set hostname=rancher.devsecops-academe.com \
-  --set bootstrapPassword=admin \
+helm install rancher rancher-latest/rancher --namespace cattle-system --set hostname=rancher.devsecops-academe.com --set bootstrapPassword=Password 
 ```
 
 ```

@@ -54,3 +54,11 @@ kubectl get nodes
 This general process outlines how to add new nodes to an existing RKE-managed Kubernetes cluster. Make sure to customize the YAML configuration file based on your specific requirements and environment.
 
 Always refer to the official RKE documentation for the most accurate and up-to-date information, as there may be specific considerations or changes in newer versions of RKE.
+
+# Delete Nodes in the cluster
+
+**Same procedure update the cluster.yml and delete the node parameters then re-run**
+
+```
+rke up --config <path-to-updated-config-file>
+```

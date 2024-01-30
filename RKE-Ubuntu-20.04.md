@@ -216,7 +216,7 @@ sudo systemctl enable iscsid
 
 ```
 cat >>cluster.yml<<EOF 
-
+cluster_name: mycluster
 nodes:
   # Controlplane & Etcd nodes
   - address: 172.16.16.173

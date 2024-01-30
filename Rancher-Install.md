@@ -69,3 +69,15 @@ It will open the rancher service config YML, using VIM.
 
 Edit the Config "ClusterIP" to "LoadBalancer"
 
+-----------
+
+## Rancher Install using Docker
+
+
+**Using /opt/storage as persistent volume**
+
+```
+docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged -v /opt/storage:/var/lib/rancher rancher/rancher:latest
+```
+
+

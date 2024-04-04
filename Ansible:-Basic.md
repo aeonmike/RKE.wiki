@@ -126,7 +126,7 @@ Add the following code to the file. YAML files start with ---, so don’t forget
 
 ```
 ---
-ansible_ssh_user: sammy
+ansible_ssh_user: mikec
 ```
 
 Once you’re finished, save and exit the file. In nano, you can do this by pressing CTRL + X and then Y and ENTER.

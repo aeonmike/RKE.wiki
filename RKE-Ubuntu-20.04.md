@@ -37,8 +37,6 @@ _Each pod is typically deployed with 2 CPU and 4GB RAM which when multiplied by 
 ![Production Server](https://github.com/aeonmike/RKE/blob/1f87e3af000106fe87ffb83f696022ae7efd4d81/k8_cluster_physical2.jpg)
 
 
-## Note: If you run the "ubuntu20_rkesetup.sh" this whole process is done, you just need to clone the Virtual Node
-
 ### Physical Server - Perform the procedure on all Node
 
 

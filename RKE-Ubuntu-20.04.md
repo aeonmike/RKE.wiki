@@ -1,19 +1,22 @@
-Set up a Highly Available Kubernetes Cluster using Rancher RKE
+# Set up a Highly Available Kubernetes Cluster using Rancher RKE
+
 Follow this documentation to set up a highly available Kubernetes cluster on Ubuntu 20.04 LTS machines using Rancher's RKE.
 
 This documentation guides you in setting up a cluster with three nodes all of which play master, etcd and worker role.
 
-My Virtual Environment
+## My Virtual Environment
+
 <pre>
 Role	                FQDN	                           IP	                 OS	         Disk   RAM    vCPU  
 
-Gitlab	                gitlab.devsecops-academe.com	   172.16.16.101        Ubuntu 20.04	80GB    2G	2
-Jenkins	                jenkins.devsecops-academe.com	   172.16.16.102	Ubuntu 20.04	80GB    2G	2
-Registry                registry.devsecops-academe.com	   172.16.16.102	Ubuntu 20.04	80GB    2G	2
-Master, etcd, worker	node1.devsecops-academe.com        172.16.16.102	Ubuntu 20.04	80GB    8G	2
-Master, etcd, worker	node2.devsecops-academe.com        172.16.16.103	Ubuntu 20.04	80GB    8G	2
-Master, etcd, worker	node3.devsecops-academe.com        172.16.16.104	Ubuntu 20.04	80GB    8G	2
-clustermgmt             clustermgr.devsecops-academe.com   172.16.16.108	Ubuntu 20.04	40GB    2G	2
+Gitlab	                gitlab.devops.local	           192.168.100.72       RockyLinux	80GB    2G	2
+jenkins	                jenkins.devops.local	           192.168.100.73       RockyLinux	80GB    2G	2
+registry                harbor.devops.local	           192.168.100.74       RockyLinux	80GB    2G	2
+KUBECTL	                Cluster-Manager.devops.local       192.168.100.75	Ubuntu 20.04	80GB    8G	2
+Master, etcd, worker	master.devops.local                192.168.100.80	Ubuntu 20.04	80GB    8G	2
+Master, etcd, worker	worker1.devops.local               192.168.100.81	Ubuntu 20.04	80GB    8G	2
+Master, etcd, worker	worker2.devops.local               192.168.100.82	Ubuntu 20.04	80GB    8G	2
+
 
 </pre>
 
@@ -99,14 +102,14 @@ rke --version
 rm /etc/hosts
 touch  /etc/hosts
 cat >>/etc/hosts<<EOF 
-127.0.0.1       localhost.localdomain            localhost
-172.16.16.170   gitlab.devsecops-academe.com     gitlab
-172.16.16.171   jenkins.devsecops-academe.com    jenkins
-172.16.16.172   registry.devsecops-academe.com   registry
-172.16.16.173   worker1.devsecops-academe.com    worker1
-172.16.16.174   worker2.devsecops-academe.com    worker2
-172.16.16.175   worker3.devsecops-academe.com    worker3
-172.16.16.176   clustermgr.devsecops-academe.com clustermgr
+127.0.0.1       localhost.localdomain  localhost
+192.168.100.72  gitlab.devops.local    gitlab
+192.168.100.73  jenkins.devops.local   jenkins 
+192.168.100.74  harbor.devops.local    harbor
+192.168.100.75	cluster-manager.devops.local cluster-manager
+192.168.100.80  master.devops.local  master
+192.168.100.81	worker1.devops.local worker1        
+192.168.100.82  worker2.devops.local worker2        	
 EOF
 }
 ```
@@ -146,19 +149,17 @@ ssh-keygen -t rsa -b 2048
 
 The root password is VM pass you set
 
-`Note: password is **Devsecops#2023** if you run the ubuntu20_rkesetup.sh`
-
 ```
+ssh-copy-id root@master
 ssh-copy-id root@worker1
 ssh-copy-id root@worker2
-ssh-copy-id root@worker3
 ```
 
 
 
 # STEP 5 - OS SYSCTL, FIREWALL, & SWAP SETTINGS
 
-## Prepare the kubernetes nodes (node1, node2, node3)
+## Prepare the kubernetes nodes (master, worker1, worker2)
 
 **Disable Firewall and Swap**
 
@@ -219,37 +220,32 @@ cat >>cluster.yml<<EOF
 cluster_name: mycluster
 nodes:
   # Controlplane & Etcd nodes
-  - address: 172.16.16.173
+  - address: 192.168.100.80
+    user: root
+    role:
+      - controlplane
+      - etcd
+      - worker
+    hostname_override: master
+  # Worker nodes
+  - address: 192.168.100.81
     user: root
     role:
       - controlplane
       - etcd
       - worker
     hostname_override: worker1
-  # Worker nodes
-  - address: 172.16.16.174
+  - address: 192.168.100.82
     user: root
     role:
       - controlplane
       - etcd
       - worker
     hostname_override: worker2
-  - address: 172.16.16.175
-    user: root
-    role:
-      - controlplane
-      - etcd
-      - worker
-    hostname_override: worker3
 EOF
 ```
 
 # STEP 9 - Bring up the cluster configuration
-
-```
-rke up --config cluster.yml
-``` 
-OR
 
 ``` 
 rke up

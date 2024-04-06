@@ -20,7 +20,6 @@ Master, etcd, worker	worker2.devops.local               192.168.100.82	Ubuntu 20
 
 </pre>
 
-![DevOps Process Flow](https://github.com/aeonmike/RKE/blob/324bdf54acfefad6d2c1e7232a63568a533828cb/VIRTUAL_LAB_v2.png)
 
 # Production Cluster
 

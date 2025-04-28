@@ -272,8 +272,12 @@ Execute following commands to add apt repository for Kubernetes
 
 ```
 {
-sudo curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/kubernetes-xenial.gpg
-sudo apt-add-repository "deb http://apt.kubernetes.io/ kubernetes-xenial main"
+sudo rm /etc/apt/sources.list.d/archive_uri-http_apt_kubernetes_io_-jammy.list
+sudo curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmour -o /etc/apt/trusted.gpg.d/kubernetes.gpg
+sudo apt-add-repository "deb https://apt.kubernetes.io/ kubernetes-focal main"
+sudo apt-add-repository "deb https://apt.kubernetes.io/ kubernetes-ubuntu main"
+sudo apt update
+sudo apt install -y kubelet kubeadm kubectl
 }
 ```
 
